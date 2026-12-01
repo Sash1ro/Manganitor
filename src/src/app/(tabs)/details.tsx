@@ -18,9 +18,15 @@ import { useDetectionStore } from "@/stores/useDetectionStore";
 type CoverSource = "official" | "detected";
 
 export default function DetailsPage() {
-  const { title, volume, mangaDetails, found} = useMangaFetching();
+  const { title, volume, mangaDetails, found } = useMangaFetching();
   const { currentDetection } = useDetectionStore();
-  const [coverSource, setCoverSource] = useState<CoverSource>("official");
+  const [coverSource, setCoverSource] = useState<CoverSource>("detected");
+
+  useEffect(() => {
+    if (currentDetection?.imageUri) {
+      setCoverSource("detected");
+    }
+  }, [currentDetection?.imageUri]);
 
   const confidence = currentDetection?.similarity
     ? (currentDetection.similarity * 100).toFixed(1) + "%"
@@ -32,9 +38,9 @@ export default function DetailsPage() {
   const canSwitch = !!officialUri && !!detectedUri;
 
   const coverUri =
-    coverSource === "official"
-      ? (officialUri ?? detectedUri)
-      : (detectedUri ?? officialUri);
+    coverSource === "detected"
+      ? (detectedUri ?? officialUri)
+      : (officialUri ?? detectedUri);
 
   const toggleCover = () =>
     setCoverSource((prev) => (prev === "official" ? "detected" : "official"));
