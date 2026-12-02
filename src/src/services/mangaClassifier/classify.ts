@@ -146,7 +146,7 @@ export async function classifyManga(
   const { bestBoxConf, bestBox } = decodeYoloBestBox(
     yoloData,
     8400,
-    408,
+    5,
     minConfidence,
     img.width,
     img.height,
