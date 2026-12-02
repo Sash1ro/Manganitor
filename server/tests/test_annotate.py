@@ -73,3 +73,20 @@ def test_annotate_returns_original_bytes_on_corrupted_input():
     corrupted = b"not-a-valid-jpeg-stream"
     result = annotate_detection(corrupted, 10.0, 10.0, 100.0, 100.0, "Test T.1", 0.9)
     assert result == corrupted
+
+
+def test_annotate_fallback_detects_manga_contour_when_box_is_none():
+    canvas = np.full((800, 600, 3), 240, dtype=np.uint8)
+    cv2.rectangle(canvas, (150, 160), (450, 620), (30, 30, 30), -1)
+    ok, encoded = cv2.imencode(".jpg", canvas)
+    assert ok
+
+    annotated = annotate_detection(encoded.tobytes(), None, None, None, None, "Chainsaw Man T.1", 0.9)
+    img = _decode_bgr(annotated)
+
+    assert _has_annotation_green(img)
+    # Green box should be around the rectangle (y ~ 160), not at the outer 2.5% frame border (y ~ 20)
+    outer_border_patch = img[15:25, 250:350]
+    assert not _has_annotation_green(outer_border_patch)
+    rect_top_patch = img[155:166, 250:350]
+    assert _has_annotation_green(rect_top_patch)

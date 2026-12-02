@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Optional, Tuple
 import cv2
 import numpy as np
 
@@ -6,6 +6,28 @@ MAX_DIMENSION = 1280
 JPEG_QUALITY = 85
 BOX_COLOR = (60, 210, 40)
 TEXT_COLOR = (15, 15, 15)
+
+
+def _detect_fallback_box(img: np.ndarray) -> Tuple[int, int, int, int]:
+    h, w = img.shape[:2]
+    img_area = w * h
+
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    blurred = cv2.GaussianBlur(gray, (5, 5), 0)
+    edges = cv2.Canny(blurred, 50, 150)
+    edges = cv2.dilate(edges, None, iterations=2)
+    contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+    for contour in sorted(contours, key=cv2.contourArea, reverse=True):
+        rx, ry, rw, rh = cv2.boundingRect(contour)
+        rect_area = rw * rh
+        aspect = rw / max(rh, 1)
+        if 0.15 * img_area <= rect_area <= 0.95 * img_area and 0.35 <= aspect <= 1.5:
+            return rx, ry, rx + rw, ry + rh
+
+    margin_x = max(8, int(round(w * 0.025)))
+    margin_y = max(8, int(round(h * 0.025)))
+    return margin_x, margin_y, w - margin_x, h - margin_y
 
 
 def annotate_detection(
@@ -38,12 +60,7 @@ def annotate_detection(
         px2 = max(0, min(new_w - 1, int(round(x2 * scale))))
         py2 = max(0, min(new_h - 1, int(round(y2 * scale))))
     else:
-        margin_x = max(8, int(round(new_w * 0.025)))
-        margin_y = max(8, int(round(new_h * 0.025)))
-        px1 = margin_x
-        py1 = margin_y
-        px2 = new_w - margin_x
-        py2 = new_h - margin_y
+        px1, py1, px2, py2 = _detect_fallback_box(img)
 
     if px2 <= px1 or py2 <= py1:
         return image_bytes

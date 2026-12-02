@@ -6,6 +6,7 @@ import { getLocalVersion } from "@/services/indexSync/indexStorage";
 import { getCache, setCache } from "../cacheService";
 
 import {
+  letterboxForYolo,
   resizeAndNormalize,
   parseLabel,
   decodeYoloBestBox,
@@ -143,17 +144,10 @@ export async function classifyManga(
     initModels(),
   ]);
 
-  const yoloTensorData = resizeAndNormalize(
-    img.data,
-    img.width,
-    img.height,
-    640,
-    640,
-    false,
-  );
+  const yoloLetterbox = letterboxForYolo(img.data, img.width, img.height, 640);
   const yoloInputTensor = new ortInstance.Tensor(
     "float32",
-    yoloTensorData,
+    yoloLetterbox.tensor,
     [1, 3, 640, 640],
   );
 
@@ -168,6 +162,8 @@ export async function classifyManga(
     minConfidence,
     img.width,
     img.height,
+    640,
+    yoloLetterbox,
   );
 
   const dinoTensorData = resizeAndNormalize(

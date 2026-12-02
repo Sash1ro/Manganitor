@@ -36,6 +36,55 @@ export function generateDetectionCacheKey(
   );
 }
 
+export interface LetterboxResult {
+  tensor: Float32Array;
+  scale: number;
+  padX: number;
+  padY: number;
+}
+
+/**
+ * Resizes and pads an RGBA image into a square RGB CHW tensor for YOLO,
+ * preserving aspect ratio with standard gray (114/255) letterbox padding.
+ */
+export function letterboxForYolo(
+  rawPixels: Uint8Array | Uint8ClampedArray,
+  srcW: number,
+  srcH: number,
+  targetSize: number = 640,
+): LetterboxResult {
+  const scale = Math.min(targetSize / srcW, targetSize / srcH);
+  const newW = Math.max(1, Math.round(srcW * scale));
+  const newH = Math.max(1, Math.round(srcH * scale));
+  const padX = Math.floor((targetSize - newW) / 2);
+  const padY = Math.floor((targetSize - newH) / 2);
+
+  const plane = targetSize * targetSize;
+  const out = new Float32Array(3 * plane);
+  out.fill(114 / 255);
+
+  const inv255 = 1 / 255;
+  const xMap = new Int32Array(newW);
+  for (let x = 0; x < newW; x++) {
+    xMap[x] = Math.min(srcW - 1, Math.floor((x / newW) * srcW)) * 4;
+  }
+
+  for (let y = 0; y < newH; y++) {
+    const srcY = Math.min(srcH - 1, Math.floor((y / newH) * srcH));
+    const rowBase = srcY * srcW * 4;
+    const dstRow = (padY + y) * targetSize + padX;
+    for (let x = 0; x < newW; x++) {
+      const i = rowBase + xMap[x];
+      const o = dstRow + x;
+      out[o] = rawPixels[i] * inv255;
+      out[plane + o] = rawPixels[i + 1] * inv255;
+      out[2 * plane + o] = rawPixels[i + 2] * inv255;
+    }
+  }
+
+  return { tensor: out, scale, padX, padY };
+}
+
 export function resizeAndNormalize(
   rawPixels: Uint8Array | Uint8ClampedArray,
   srcW: number,
@@ -102,6 +151,10 @@ export function parseLabel(rawLabel: string): {
 
 let scoreScratch = new Float32Array(0);
 
+const MIN_BOX_AREA_RATIO = 0.08;
+const MIN_BOX_ASPECT = 0.35;
+const MAX_BOX_ASPECT = 1.5;
+
 export function decodeYoloBestBox(
   yoloData: Float32Array,
   numBoxes: number,
@@ -110,6 +163,7 @@ export function decodeYoloBestBox(
   imgWidth: number,
   imgHeight: number,
   yoloInputSize: number = 640,
+  letterbox?: Pick<LetterboxResult, "scale" | "padX" | "padY">,
 ): { bestBoxConf: number; bestBox: Box | null } {
   if (scoreScratch.length < numBoxes) scoreScratch = new Float32Array(numBoxes);
   const scores = scoreScratch;
@@ -123,34 +177,44 @@ export function decodeYoloBestBox(
     }
   }
 
+  const invScaleX = letterbox ? 1 / letterbox.scale : imgWidth / yoloInputSize;
+  const invScaleY = letterbox ? 1 / letterbox.scale : imgHeight / yoloInputSize;
+  const padX = letterbox ? letterbox.padX : 0;
+  const padY = letterbox ? letterbox.padY : 0;
+  const minArea = imgWidth * imgHeight * MIN_BOX_AREA_RATIO;
+
   let bestBoxConf = 0;
-  let bestIdx = -1;
+  let bestBox: Box | null = null;
+
   for (let i = 0; i < numBoxes; i++) {
     const s = scores[i];
-    if (s > minConfidence && s > bestBoxConf) {
-      bestBoxConf = s;
-      bestIdx = i;
+    if (s <= minConfidence || s <= bestBoxConf) continue;
+
+    const xc = (yoloData[i] - padX) * invScaleX;
+    const yc = (yoloData[numBoxes + i] - padY) * invScaleY;
+    const w = yoloData[2 * numBoxes + i] * invScaleX;
+    const h = yoloData[3 * numBoxes + i] * invScaleY;
+
+    const x1 = Math.max(0, xc - w / 2);
+    const y1 = Math.max(0, yc - h / 2);
+    const x2 = Math.min(imgWidth, xc + w / 2);
+    const y2 = Math.min(imgHeight, yc + h / 2);
+    const clampedW = x2 - x1;
+    const clampedH = y2 - y1;
+
+    if (clampedW <= 0 || clampedH <= 0) continue;
+
+    const area = clampedW * clampedH;
+    const aspect = clampedW / clampedH;
+    if (area < minArea || aspect < MIN_BOX_ASPECT || aspect > MAX_BOX_ASPECT) {
+      continue;
     }
+
+    bestBoxConf = s;
+    bestBox = { x1, y1, x2, y2 };
   }
 
-  if (bestIdx === -1) return { bestBoxConf, bestBox: null };
-
-  const sx = imgWidth / yoloInputSize;
-  const sy = imgHeight / yoloInputSize;
-  const xc = yoloData[bestIdx] * sx;
-  const yc = yoloData[numBoxes + bestIdx] * sy;
-  const w = yoloData[2 * numBoxes + bestIdx] * sx;
-  const h = yoloData[3 * numBoxes + bestIdx] * sy;
-
-  return {
-    bestBoxConf,
-    bestBox: {
-      x1: Math.max(0, xc - w / 2),
-      y1: Math.max(0, yc - h / 2),
-      x2: Math.min(imgWidth, xc + w / 2),
-      y2: Math.min(imgHeight, yc + h / 2),
-    },
-  };
+  return { bestBoxConf, bestBox };
 }
 
 export function l2Normalize(embData: Float32Array | number[]): number[] {
