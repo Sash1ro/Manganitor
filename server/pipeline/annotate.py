@@ -22,7 +22,7 @@ def _detect_fallback_box(img: np.ndarray) -> Tuple[int, int, int, int]:
         rx, ry, rw, rh = cv2.boundingRect(contour)
         rect_area = rw * rh
         aspect = rw / max(rh, 1)
-        if 0.15 * img_area <= rect_area <= 0.95 * img_area and 0.35 <= aspect <= 1.5:
+        if 0.15 * img_area <= rect_area <= 0.95 * img_area and 0.35 <= aspect <= 2.2:
             return rx, ry, rx + rw, ry + rh
 
     margin_x = max(8, int(round(w * 0.025)))
@@ -40,7 +40,7 @@ def annotate_detection(
     confidence: float = 0.0,
 ) -> bytes:
     arr = np.frombuffer(image_bytes, dtype=np.uint8)
-    img = cv2.imdecode(arr, cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION)
+    img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
     if img is None:
         return image_bytes
 

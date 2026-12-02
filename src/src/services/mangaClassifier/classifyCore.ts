@@ -153,7 +153,7 @@ let scoreScratch = new Float32Array(0);
 
 const MIN_BOX_AREA_RATIO = 0.08;
 const MIN_BOX_ASPECT = 0.35;
-const MAX_BOX_ASPECT = 1.5;
+const MAX_BOX_ASPECT = 2.2;
 
 export function decodeYoloBestBox(
   yoloData: Float32Array,
