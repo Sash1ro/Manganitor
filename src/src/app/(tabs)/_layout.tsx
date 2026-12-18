@@ -28,6 +28,11 @@ const TABS = [
     icon: tabIcon("archive", "archive-outline"),
   },
   {
+    name: "settings",
+    title: "Settings",
+    icon: tabIcon("cog", "cog-outline"),
+  },
+  {
     name: "about",
     title: "About",
     icon: tabIcon("information-circle", "information-circle-outline"),
