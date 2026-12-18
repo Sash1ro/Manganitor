@@ -50,6 +50,7 @@ export default function HistoryPage() {
       <Card style={styles.card}>
         <CardHeader
           title="History"
+          icon="archive-outline"
           action={
             <Button
               label="Clear all"

@@ -76,13 +76,6 @@ export default function SettingsScreen() {
 
   return (
     <ScreenScrollView backgroundColor={colors.bg2}>
-      <View style={styles.intro}>
-        <Text style={styles.title}>Settings</Text>
-        <Text style={styles.description}>
-          Customize the appearance of Manganitor
-        </Text>
-      </View>
-
       <Card>
         <SectionHeader icon="color-palette-outline" title="Apparence" />
         <Text style={styles.sectionDescription}>
@@ -133,17 +126,6 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  intro: { width: "100%", maxWidth: 560, gap: spacing.xs },
-  title: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: colors.onBg,
-  },
-  description: {
-    fontSize: fontSize.md,
-    lineHeight: 22,
-    color: colors.altText,
-  },
   sectionDescription: {
     fontSize: fontSize.sm,
     lineHeight: 20,
