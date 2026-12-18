@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/theme/useThemeColors";
 
 type Props = {
   icon: keyof typeof Ionicons.glyphMap;
@@ -11,12 +11,13 @@ type Props = {
 export default function SectionHeader({
   icon,
   title,
-  iconColor = colors.main,
+  iconColor,
 }: Props) {
+  const colors = useThemeColors();
   return (
     <View style={styles.row}>
-      <Ionicons name={icon} size={24} color={iconColor} />
-      <Text style={styles.title}>{title}</Text>
+      <Ionicons name={icon} size={24} color={iconColor ?? colors.main} />
+      <Text style={[styles.title, { color: colors.onBg }]}>{title}</Text>
     </View>
   );
 }
@@ -30,6 +31,5 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: "700",
-    color: colors.onBg,
   },
 });

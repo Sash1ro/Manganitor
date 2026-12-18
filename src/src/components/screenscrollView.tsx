@@ -8,7 +8,7 @@ import {
   ViewStyle,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/theme/useThemeColors";
 
 type Props = {
   children: React.ReactNode;
@@ -25,17 +25,19 @@ export default function ScreenScrollView({
   contentContainerStyle,
   minTopPadding = 24,
   minBottomPadding = 24,
-  backgroundColor = colors.bg2,
+  backgroundColor,
 }: Props) {
+  const colors = useThemeColors();
+  const screenBackground = backgroundColor ?? colors.bg2;
   const scroll = (
     <ScrollView
-      style={[styles.flexFill, { backgroundColor }]}
+      style={[styles.flexFill, { backgroundColor: screenBackground }]}
       contentContainerStyle={[
         styles.scrollContent,
         {
           paddingTop: minTopPadding,
           paddingBottom: minBottomPadding,
-          backgroundColor,
+          backgroundColor: screenBackground,
         },
         contentContainerStyle,
       ]}
@@ -48,7 +50,7 @@ export default function ScreenScrollView({
 
   const content = withKeyboardAvoiding ? (
     <KeyboardAvoidingView
-      style={[styles.flexFill, { backgroundColor }]}
+      style={[styles.flexFill, { backgroundColor: screenBackground }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       {scroll}
@@ -59,7 +61,7 @@ export default function ScreenScrollView({
 
   return (
     <SafeAreaView
-      style={[styles.flexFill, { backgroundColor }]}
+      style={[styles.flexFill, { backgroundColor: screenBackground }]}
       edges={["top", "bottom"]}
     >
       {content}

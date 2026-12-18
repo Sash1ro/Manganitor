@@ -1,17 +1,12 @@
-import { useEffect, useState } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import Card from "@/components/card";
 import ScreenScrollView from "@/components/screenscrollView";
 import SectionHeader from "@/components/sectionHeader";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/theme/useThemeColors";
 import { fontSize, radius, spacing } from "@/theme/tokens";
-
-type ThemePreference = "system" | "light" | "dark";
-
-const THEME_STORAGE_KEY = "themePreference";
+import { useThemeStore, type ThemePreference } from "@/stores/useThemeStore";
 
 const THEME_OPTIONS: {
   value: ThemePreference;
@@ -40,39 +35,10 @@ const THEME_OPTIONS: {
 ];
 
 export default function SettingsScreen() {
-  const [preference, setPreference] = useState<ThemePreference>("system");
-
-  useEffect(() => {
-    let active = true;
-
-    AsyncStorage.getItem(THEME_STORAGE_KEY)
-      .then((storedValue) => {
-        if (
-          active &&
-          (storedValue === "system" ||
-            storedValue === "light" ||
-            storedValue === "dark")
-        ) {
-          setPreference(storedValue);
-        }
-      })
-      .catch(() => {
-        // Keep the default preference if storage is unavailable.
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const selectPreference = async (value: ThemePreference) => {
-    setPreference(value);
-    try {
-      await AsyncStorage.setItem(THEME_STORAGE_KEY, value);
-    } catch {
-      // The selected option remains visible for this session.
-    }
-  };
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
+  const preference = useThemeStore((state) => state.preference);
+  const selectPreference = useThemeStore((state) => state.setPreference);
 
   return (
     <ScreenScrollView backgroundColor={colors.bg2}>
@@ -125,7 +91,8 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   sectionDescription: {
     fontSize: fontSize.sm,
     lineHeight: 20,
@@ -157,4 +124,5 @@ const styles = StyleSheet.create({
     color: colors.altText,
   },
   pressed: { opacity: 0.75 },
-});
+  });
+}

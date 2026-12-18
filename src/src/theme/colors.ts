@@ -1,9 +1,6 @@
 import { Appearance } from "react-native";
 
-const currentTheme = Appearance.getColorScheme();
-const isDark = currentTheme === "dark";
-
-const light = {
+export const lightColors = {
   main: "#3d5aff",
   second: "#695cfa",
   background: "#ffffff",
@@ -19,7 +16,7 @@ const light = {
   scrim: "rgba(0, 0, 0, 0.55)",
 };
 
-const dark = {
+export const darkColors = {
   main: "#5c7cfa",
   second: "#695cfa",
   background: "#0f172a",
@@ -35,4 +32,4 @@ const dark = {
   scrim: "rgba(0, 0, 0, 0.55)",
 };
 
-export const colors = isDark ? dark : light;
+export const colors = Appearance.getColorScheme() === "dark" ? darkColors : lightColors;
