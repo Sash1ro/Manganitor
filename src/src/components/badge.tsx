@@ -1,6 +1,6 @@
-import { colors } from "@/theme/colors";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { StyleSheet, Text, View } from "react-native";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   label: string;
@@ -11,10 +11,12 @@ type Props = {
 export default function Badge({
   label,
   icon = "layers-outline",
-  color = colors.main,
+  color,
 }: Props) {
+  const colors = useThemeColors();
+  const badgeColor = color ?? colors.main;
   return (
-    <View style={[styles.badge, { backgroundColor: color }]}>
+    <View style={[styles.badge, { backgroundColor: badgeColor }]}>
       <Ionicons name={icon} size={14} color={colors.onMain} />
       <Text style={[styles.badgeText, { color: colors.onMain }]}>{label}</Text>
     </View>

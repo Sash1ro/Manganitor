@@ -32,4 +32,6 @@ export const darkColors = {
   scrim: "rgba(0, 0, 0, 0.55)",
 };
 
-export const colors = Appearance.getColorScheme() === "dark" ? darkColors : lightColors;
+export const colors =
+  Appearance.getColorScheme() === "dark" ? darkColors : lightColors;
+

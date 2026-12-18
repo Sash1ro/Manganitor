@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useThemeColors } from "@/theme/useThemeColors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   icon: keyof typeof Ionicons.glyphMap;

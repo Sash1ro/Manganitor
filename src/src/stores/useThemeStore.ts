@@ -1,4 +1,4 @@
-import { Appearance } from "react-native";
+import { Appearance, ColorSchemeName } from "react-native";
 import { create } from "zustand";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -8,11 +8,11 @@ const STORAGE_KEY = "themePreference";
 
 type ThemeState = {
   preference: ThemePreference;
-  systemColorScheme: "light" | "dark" | null;
+  systemColorScheme: ColorSchemeName | null | undefined;
   isReady: boolean;
   initialize: () => Promise<void>;
   setPreference: (preference: ThemePreference) => Promise<void>;
-  setSystemColorScheme: (scheme: "light" | "dark" | null) => void;
+  setSystemColorScheme: (scheme: ColorSchemeName | null | undefined) => void;
 };
 
 export const useThemeStore = create<ThemeState>((set) => ({
@@ -44,7 +44,8 @@ export const useThemeStore = create<ThemeState>((set) => ({
 
 export function getActiveColorScheme(
   preference: ThemePreference,
-  systemColorScheme: "light" | "dark" | null,
-): "light" | "dark" {
+  systemColorScheme: ColorSchemeName | null | undefined,
+): ColorSchemeName | null | undefined {
   return preference === "system" ? systemColorScheme ?? "light" : preference;
 }
+

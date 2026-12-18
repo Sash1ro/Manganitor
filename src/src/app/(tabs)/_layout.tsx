@@ -1,7 +1,7 @@
 import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ColorValue, StyleSheet, View } from "react-native";
-import { useThemeColors } from "@/theme/useThemeColors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import Button from "@/components/button";
 import { deleteToken } from "@/services/userTokenService";
 import { useAuthStore } from "@/stores/useAuthStore";

@@ -6,7 +6,7 @@ import {
   View,
 } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = Omit<TextInputProps, "value" | "onChangeText"> & {
   value: string;
@@ -20,6 +20,8 @@ export default function SearchBar({
   style,
   ...inputProps
 }: Props) {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   return (
     <View style={styles.box}>
       <Ionicons name="search-outline" size={18} color={colors.placeHolder} />
@@ -49,7 +51,8 @@ export default function SearchBar({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   box: {
     flexDirection: "row",
     alignItems: "center",
@@ -66,4 +69,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.onBg,
   },
-});
+  });
+}

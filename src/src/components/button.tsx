@@ -6,7 +6,7 @@ import {
   ViewStyle,
 } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { useLoadingStore } from "@/stores/useLoadingStore";
 
 type Props = {
@@ -32,6 +32,7 @@ export default function Button({
   disabled,
   style,
 }: Props) {
+  const colors = useThemeColors();
   const loading = useLoadingStore((state) => state.isLoading);
   const isDisabled = disabled || loading;
 
@@ -57,7 +58,10 @@ export default function Button({
         <Ionicons name={icon} size={small ? 18 : 20} color={colors.onMain} />
       )}
       {label && (
-        <Text style={[styles.label, small && styles.labelSm]} numberOfLines={1}>
+        <Text
+          style={[styles.label, { color: colors.onMain }, small && styles.labelSm]}
+          numberOfLines={1}
+        >
           {label}
         </Text>
       )}
@@ -88,7 +92,6 @@ const styles = StyleSheet.create({
     width: undefined,
   },
   label: {
-    color: colors.onMain,
     fontSize: 16,
     fontWeight: "600",
   },

@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
-import { useThemeColors } from "@/theme/useThemeColors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   children: React.ReactNode;

@@ -8,7 +8,7 @@ import {
   ViewStyle,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useThemeColors } from "@/theme/useThemeColors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   children: React.ReactNode;

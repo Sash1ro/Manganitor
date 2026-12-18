@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Card from "@/components/card";
 import ScreenScrollView from "@/components/screenscrollView";
 import SectionHeader from "@/components/sectionHeader";
-import { useThemeColors } from "@/theme/useThemeColors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { fontSize, radius, spacing } from "@/theme/tokens";
 import { useThemeStore, type ThemePreference } from "@/stores/useThemeStore";
 

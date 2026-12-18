@@ -1,4 +1,4 @@
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { Text, TextProps } from "react-native";
 
 type Props = TextProps & {
@@ -23,14 +23,15 @@ export default function AppText({
   label,
   fontSize = 15,
   fontWeight = "700",
-  color = colors.onBg,
+  color,
 }: Props) {
+  const colors = useThemeColors();
   return (
     <Text
       style={{
         fontSize: fontSize,
         fontWeight: fontWeight,
-        color: color,
+        color: color ?? colors.onBg,
       }}
     >
       {label}
