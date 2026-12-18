@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   children: React.ReactNode;
@@ -8,14 +8,24 @@ type Props = {
 };
 
 export default function Card({ children, style }: Props) {
-  return <View style={[styles.card, style]}>{children}</View>;
+  const colors = useThemeColors();
+  return (
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: colors.background },
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   card: {
     width: "90%",
     maxWidth: 420,
-    backgroundColor: colors.background,
     borderRadius: 20,
     padding: 20,
     gap: 20,

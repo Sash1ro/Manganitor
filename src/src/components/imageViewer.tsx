@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import { Image } from "expo-image";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   imgSource: ImageSourcePropType | string | null;
@@ -15,6 +15,8 @@ type Props = {
 };
 
 export default function ImageViewer({ imgSource, containerStyle }: Props) {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={styles.placeholder}>
@@ -28,7 +30,8 @@ export default function ImageViewer({ imgSource, containerStyle }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   container: {
     width: 320,
     height: 440,
@@ -45,4 +48,5 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
-});
+  });
+}

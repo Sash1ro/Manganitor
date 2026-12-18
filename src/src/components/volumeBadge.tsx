@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   label: string;
@@ -7,6 +7,8 @@ type Props = {
 };
 
 export default function VolumeBadge({ label, size = "md" }: Props) {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const small = size === "sm";
 
   return (
@@ -16,7 +18,8 @@ export default function VolumeBadge({ label, size = "md" }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   badge: {
     position: "absolute",
     backgroundColor: colors.main,
@@ -53,4 +56,5 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: "800",
   },
-});
+  });
+}

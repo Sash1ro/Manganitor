@@ -5,7 +5,7 @@ import CoverImage from "@/components/coverImage";
 import IconButton from "@/components/iconButton";
 import VolumeBadge from "@/components/volumeBadge";
 import { History } from "@/types";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { formatDate } from "@/utils/utils";
 
 type Props = {
@@ -15,6 +15,8 @@ type Props = {
 };
 
 function HistoryItem({ item: h, onDelete, onOpen }: Props) {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const isDetection = h.history_type.toLowerCase() === "detection";
   const coverUri = h.image_64 ? `data:image/jpeg;base64,${h.image_64}` : null;
 
@@ -57,7 +59,8 @@ function HistoryItem({ item: h, onDelete, onOpen }: Props) {
 
 export default memo(HistoryItem);
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   item: {
     flexDirection: "row",
     alignItems: "center",
@@ -100,4 +103,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 4,
   },
-});
+  });
+}

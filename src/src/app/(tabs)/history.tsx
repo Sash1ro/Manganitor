@@ -14,10 +14,12 @@ import HistoryItem from "@/components/historyItem";
 import SearchBar from "@/components/searchBar";
 import { useHistoryFetching } from "@/hooks/useHistoryFetching";
 import { History } from "@/types";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { spacing } from "@/theme/tokens";
 
 export default function HistoryPage() {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const {
     history,
     hasHistory,
@@ -50,6 +52,7 @@ export default function HistoryPage() {
       <Card style={styles.card}>
         <CardHeader
           title="History"
+          icon="archive-outline"
           action={
             <Button
               label="Clear all"
@@ -92,7 +95,8 @@ export default function HistoryPage() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.bg2,
@@ -102,4 +106,5 @@ const styles = StyleSheet.create({
   card: { flex: 1 },
   list: { flex: 1, width: "100%" },
   listContent: { gap: spacing.md, paddingBottom: spacing.xl },
-});
+  });
+}

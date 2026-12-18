@@ -1,6 +1,6 @@
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   text: string;
@@ -13,6 +13,8 @@ export default function EmptyState({
   icon = "albums-outline",
   style,
 }: Props) {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   return (
     <View style={[styles.container, style]}>
       <Ionicons name={icon} size={48} color={colors.placeHolder} />
@@ -21,7 +23,8 @@ export default function EmptyState({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   container: {
     alignItems: "center",
     justifyContent: "center",
@@ -34,4 +37,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     textAlign: "center",
   },
-});
+  });
+}

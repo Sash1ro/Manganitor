@@ -1,7 +1,7 @@
 import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ColorValue, StyleSheet, View } from "react-native";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import Button from "@/components/button";
 import { deleteToken } from "@/services/userTokenService";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -28,19 +28,19 @@ const TABS = [
     icon: tabIcon("archive", "archive-outline"),
   },
   {
+    name: "settings",
+    title: "Settings",
+    icon: tabIcon("cog", "cog-outline"),
+  },
+  {
     name: "about",
     title: "About",
     icon: tabIcon("information-circle", "information-circle-outline"),
   },
 ];
 
-const flatBar = {
-  backgroundColor: colors.background,
-  elevation: 0,
-  shadowOpacity: 0,
-} as const;
-
 export default function TabLayout() {
+  const colors = useThemeColors();
   const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
 
   const logout = async () => {
@@ -48,6 +48,12 @@ export default function TabLayout() {
     useHistoryStore.getState().reset();
     setIsLoggedIn(false);
   };
+
+  const flatBar = {
+    backgroundColor: colors.background,
+    elevation: 0,
+    shadowOpacity: 0,
+  } as const;
 
   return (
     <Tabs
