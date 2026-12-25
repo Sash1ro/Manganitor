@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
 import IconButton from "@/components/iconButton";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { spacing } from "@/theme/tokens";
 
 type Props = {
@@ -34,6 +34,8 @@ export default function CoverImage({
   style,
   zoomable = true,
 }: Props) {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const [visible, setVisible] = useState(false);
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -122,7 +124,8 @@ export default function CoverImage({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   base: {
     backgroundColor: colors.border,
     overflow: "hidden",
@@ -157,4 +160,5 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: spacing.md,
   },
-});
+  });
+}

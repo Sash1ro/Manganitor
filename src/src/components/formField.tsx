@@ -5,13 +5,15 @@ import {
   TextInputProps,
   View,
 } from "react-native";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = TextInputProps & {
   label?: string;
 };
 
 export default function FormField({ label, style, ...inputProps }: Props) {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   return (
     <View style={styles.group}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
@@ -24,7 +26,8 @@ export default function FormField({ label, style, ...inputProps }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
   group: {
     gap: 6,
   },
@@ -43,4 +46,5 @@ const styles = StyleSheet.create({
     color: colors.onBg,
     backgroundColor: colors.background,
   },
-});
+  });
+}
