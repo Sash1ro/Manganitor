@@ -17,6 +17,7 @@ import {
   decodeYoloBestBox,
   l2Normalize,
   findBestMatch,
+  findTopMatches,
   generateDetectionCacheKey,
   DEF_CONFIDENCE,
   DEF_SIMILARITY,
@@ -189,6 +190,7 @@ export async function classifyManga(
       confidence: Math.round(bestBoxConf * 1000) / 1000,
       imageUri: normalizedUri,
       box: bestBox ?? null,
+      candidates: findTopMatches(normEmb, activeIndex),
     };
   }
 

@@ -1,6 +1,7 @@
 import {
   decodeYoloBestBox,
   findBestMatch,
+  findTopMatches,
   generateDetectionCacheKey,
   l2Normalize,
   letterboxForYolo,
@@ -115,6 +116,49 @@ describe("findBestMatch", () => {
       ],
     };
     expect(findBestMatch([1, 0], index, 2).bestIdx).toBe(0);
+  });
+});
+
+describe("findTopMatches", () => {
+  const index = {
+    labels: [
+      "bleach_tome_1",
+      "naruto_tome_2",
+      "naruto_tome_2",
+      "one_piece_tome_3",
+      "berserk_tome_4",
+      "akira_tome_5",
+    ],
+    embeddings: [
+      [0.5, 0],
+      [0.6, 0],
+      [0.9, 0],
+      [0.7, 0],
+      [0.2, 0],
+      [-0.4, 0],
+    ],
+  };
+
+  it("classe les 3 meilleurs tomes, sans doublon", () => {
+    expect(findTopMatches([1, 0], index)).toEqual([
+      { universe: "Naruto", tome: "2", similarity: 0.9 },
+      { universe: "One Piece", tome: "3", similarity: 0.7 },
+      { universe: "Bleach", tome: "1", similarity: 0.5 },
+    ]);
+  });
+
+  it("place le résultat de findBestMatch en premier", () => {
+    const { bestIdx } = findBestMatch([1, 0], index, 2);
+    const [first] = findTopMatches([1, 0], index);
+    expect(parseLabel(index.labels[bestIdx])).toEqual({
+      universe: first.universe,
+      tome: first.tome,
+    });
+  });
+
+  it("écarte les similarités négatives et gère un index vide", () => {
+    expect(findTopMatches([1, 0], index, 10)).toHaveLength(4);
+    expect(findTopMatches([1, 0], { labels: [], embeddings: [] })).toEqual([]);
   });
 });
 
