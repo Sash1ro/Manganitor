@@ -1,4 +1,3 @@
-/** Télécharge l'image dans le navigateur. */
 export async function exportImage(
   uri: string,
   fileName: string,

@@ -31,7 +31,6 @@ def test_views_are_valid_images_close_to_original_size(cover: np.ndarray):
     for view in generate_augmented_views(cover, num_views=20):
         assert view.dtype == np.uint8
         assert view.ndim == 3 and view.shape[2] == 3
-        # Deformation de 7 % maximum par coin, soit 14 px de chaque cote
         assert abs(view.shape[0] - 300) <= 28
         assert abs(view.shape[1] - 200) <= 28
 
@@ -46,5 +45,5 @@ def test_glare_only_brightens_image(cover: np.ndarray):
     result = apply_glare(cover)
 
     assert result.shape == cover.shape
-    assert result.min() >= 99  # 1 niveau de tolerance pour l'arrondi
+    assert result.min() >= 99
     assert result.max() > 100
