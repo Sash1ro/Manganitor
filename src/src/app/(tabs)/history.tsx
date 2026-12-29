@@ -6,6 +6,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { useRouter } from "expo-router";
 import Button from "@/components/button";
 import Card from "@/components/card";
 import CardHeader from "@/components/cardHeader";
@@ -18,6 +19,7 @@ import { useThemeColors } from "@/hooks/useThemeColors";
 import { spacing } from "@/theme/tokens";
 
 export default function HistoryPage() {
+  const router = useRouter();
   const colors = useThemeColors();
   const styles = createStyles(colors);
   const {
@@ -54,14 +56,23 @@ export default function HistoryPage() {
           title="History"
           icon="archive-outline"
           action={
-            <Button
-              label="Clear all"
-              fun={handleClearAll}
-              icon="trash-outline"
-              small
-              alt
-              danger
-            />
+            <View style={styles.actions}>
+              <Button
+                label="Stats"
+                fun={() => router.push("/stats")}
+                icon="stats-chart-outline"
+                small
+                alt
+              />
+              <Button
+                label="Clear all"
+                fun={handleClearAll}
+                icon="trash-outline"
+                small
+                alt
+                danger
+              />
+            </View>
           }
         >
           <SearchBar
@@ -104,6 +115,7 @@ function createStyles(colors: ReturnType<typeof useThemeColors>) {
     paddingVertical: 24,
   },
   card: { flex: 1 },
+  actions: { flexDirection: "row", gap: spacing.sm },
   list: { flex: 1, width: "100%" },
   listContent: { gap: spacing.md, paddingBottom: spacing.xl },
   });

@@ -32,8 +32,10 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: 12,
   },
   titleGroup: {
     flexDirection: "row",
