@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import Button from "@/components/button";
 import Card from "@/components/card";
 import SectionHeader from "@/components/sectionHeader";
 import { useDetectionCorrection } from "@/hooks/useDetectionCorrection";
@@ -15,7 +16,7 @@ export default function MatchCandidates() {
     title?: string;
     volume?: string;
   }>();
-  const { detection, correct } = useDetectionCorrection();
+  const { detection, correct, reject } = useDetectionCorrection();
   const isLoading = useLoadingStore((s) => s.isLoading);
 
   const isCurrent =
@@ -73,6 +74,13 @@ export default function MatchCandidates() {
           );
         })}
       </View>
+
+      <Button
+        label="None of these, add it"
+        icon="add-circle-outline"
+        alt
+        fun={reject}
+      />
     </Card>
   );
 }

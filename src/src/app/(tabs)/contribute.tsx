@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import ImageViewer from "@/components/imageViewer";
 import Button from "@/components/button";
@@ -7,14 +8,32 @@ import ScreenScrollView from "@/components/screenscrollView";
 import { layout, spacing } from "@/theme/tokens";
 import { useImageSelection } from "@/hooks/useImageSelection";
 import { useContributionSubmitting } from "@/hooks/useContributionSubmitting";
+import { useContributionStore } from "@/stores/useContributionStore";
 
 const IS_MOBILE = Platform.OS !== "web";
 
 export default function Contribute() {
-  const { asset, hasImage, pickFromLibrary, takePicture, clear } =
-    useImageSelection();
+  const {
+    asset,
+    hasImage,
+    pickFromLibrary,
+    takePicture,
+    setFromUri,
+    clear,
+  } = useImageSelection();
   const { submit, setTitle, setVolume, title, volume } =
     useContributionSubmitting();
+  const draftUri = useContributionStore((s) => s.draftUri);
+  const setDraftUri = useContributionStore((s) => s.setDraftUri);
+
+  // Reprend la photo d'un scan non reconnu
+  useEffect(() => {
+    if (!draftUri) return;
+    setFromUri(draftUri);
+    setTitle("");
+    setVolume("");
+    setDraftUri(null);
+  }, [draftUri, setDraftUri, setFromUri, setTitle, setVolume]);
 
   return (
     <ScreenScrollView withKeyboardAvoiding>

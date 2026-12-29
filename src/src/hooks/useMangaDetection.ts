@@ -5,18 +5,17 @@ import {
   DEF_CONFIDENCE,
   DEF_SIMILARITY,
 } from "@/services/mangaClassifier/classifyCore";
-import { addToHistory } from "@/services/historyService";
-import { RESULT, TYPE } from "@/types";
 import { useMessageStore } from "@/stores/useMessageStore";
-import { useAsyncAction } from "./useAsyncAction";
 import { useDetectionStore } from "@/stores/useDetectionStore";
-import { useHistoryStore } from "@/stores/useHistoryStore";
+import { needsConfirmation } from "@/utils/confirmation";
+import { useAsyncAction } from "./useAsyncAction";
+import { useSaveDetection } from "./useSaveDetection";
 
 export function useMangaDetection() {
   const router = useRouter();
   const run = useAsyncAction();
-  const setDetect = useDetectionStore((s) => s.setCurrentDetection);
-  const prependHistory = useHistoryStore((s) => s.prependHistory);
+  const save = useSaveDetection();
+  const setPending = useDetectionStore((s) => s.setPendingDetection);
   const showError = useMessageStore((s) => s.showError);
 
   return async (asset: ImagePickerAsset) => {
@@ -37,40 +36,14 @@ export function useMangaDetection() {
     }
 
     const sourceUri = result.imageUri ?? asset.uri;
-    let imageUri = sourceUri;
 
-    const historyResult = await run(
-      () =>
-        addToHistory(
-          result.universe,
-          Number(result.tome),
-          imageUri,
-          result.confidence,
-          result.similarity,
-          RESULT.SUCCESS,
-          TYPE.DETECTION,
-          result.box,
-        ),
-      {
-        loadingText: "Loading result...",
-        errorMessage: "Error while loading the result, please try again.",
-      },
-    );
-
-    if (historyResult?.data) {
-      prependHistory(historyResult.data);
-      if (historyResult.data.image_64) {
-        imageUri = `data:image/jpeg;base64,${historyResult.data.image_64}`;
-      }
+    if (needsConfirmation(result.similarity)) {
+      setPending({ ...result, sourceUri });
+      router.push("/confirm");
+      return;
     }
 
-    setDetect({
-      ...result,
-      imageUri,
-      sourceUri,
-      historyId: historyResult?.data?.id,
-    });
-
+    await save(result, sourceUri);
     router.push({
       pathname: "/details",
       params: { title: result.universe, volume: String(result.tome) },
