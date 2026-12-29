@@ -5,7 +5,6 @@ import IconButton from "@/components/iconButton";
 import { useThemeColors } from "@/hooks/useThemeColors";
 import { fontSize, spacing } from "@/theme/tokens";
 
-/** En-tête avec retour, pour les écrans ouverts par-dessus les onglets. */
 export default function ScreenHeader({ title }: { title: string }) {
   const colors = useThemeColors();
   const router = useRouter();
