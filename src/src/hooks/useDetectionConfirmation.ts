@@ -6,7 +6,6 @@ import { Candidate } from "@/types";
 import { otherCandidates } from "@/utils/confirmation";
 import { useSaveDetection } from "./useSaveDetection";
 
-/** Validation d'un résultat peu sûr : rien n'est enregistré avant la réponse. */
 export function useDetectionConfirmation() {
   const router = useRouter();
   const save = useSaveDetection();

@@ -63,7 +63,6 @@ export function useDetectionCorrection() {
     );
   };
 
-  /** Aucun candidat n'est bon : on retire le scan et on propose de l'ajouter. */
   const reject = async () => {
     if (!detection?.sourceUri) return;
     const { sourceUri, historyId } = detection;

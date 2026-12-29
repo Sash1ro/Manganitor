@@ -29,7 +29,6 @@ export function useMangaDetection() {
       },
     );
 
-    // Échec de l'analyse, déjà signalé : le manga n'est pas forcément inconnu
     if (result === undefined) return;
 
     if (!result) {
