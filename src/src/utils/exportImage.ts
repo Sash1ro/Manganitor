@@ -1,7 +1,6 @@
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 
-/** Ouvre le menu de partage du téléphone (enregistrer, envoyer...). */
 export async function exportImage(
   uri: string,
   fileName: string,
