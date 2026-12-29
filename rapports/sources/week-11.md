@@ -11,7 +11,16 @@
 - Possibilité de zoomer sur les images.
 - Résolution de bugs
 
-## Utilisation de l'IA
+## Traçabilité de la méthode
+| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
+| --- | --- | --- | --- | --- |
+| Réentraînement de YOLO en classe unique | Nino | À compléter | À compléter | À compléter |
+| Intégration du nouveau modèle dans l'application | Nino | À compléter | Gemini (origine du décalage d'affichage) | À compléter |
+| Optimisation des boxes et de la taille d'image | Mattéo | À compléter | Gemini (problèmes d'optimisation) | À compléter |
+| Zoom sur les images | Mattéo | À compléter | À compléter | À compléter |
+| Résolution de bugs | Mattéo | À compléter | À compléter | À compléter |
+
+## Précisions sur l'utilisation de l'IA
 ### Nino
 - Recours à un assistant IA (gémini hygrogen) pour trouver l'origine du décalage d'affichage côté frontend entre les dimensions du modèle ONNX et le décodage des coordonnées TypeScript.
 
