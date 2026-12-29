@@ -29,7 +29,6 @@ export function useCatalog() {
   );
 
   const openVolume = (title: string, volume: number) => {
-    // Sinon la page détails afficherait la photo du dernier scan
     setDetect(null);
     router.push({
       pathname: "/details",
