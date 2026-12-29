@@ -9,7 +9,6 @@ export type HistoryStats = {
   contributions: number;
   series: number;
   volumes: number;
-  /** Similarité moyenne des scans, entre 0 et 1. null si aucun scan. */
   averageConfidence: number | null;
   topSeries: SeriesCount[];
 };

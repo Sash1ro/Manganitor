@@ -3,7 +3,6 @@ import { useThemeColors } from "@/hooks/useThemeColors";
 import { fontSize, spacing } from "@/theme/tokens";
 import { SeriesCount } from "@/utils/computeStats";
 
-/** Barres horizontales, à l'échelle de la série la plus scannée. */
 export default function TopSeries({ series }: { series: SeriesCount[] }) {
   const colors = useThemeColors();
   const max = Math.max(...series.map((s) => s.count), 1);

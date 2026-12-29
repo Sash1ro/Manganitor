@@ -16,7 +16,6 @@ def test_expired_token_is_rejected(client: TestClient, auth_headers: dict):
     user_id = client.get("/api/user/me", headers=auth_headers).json()["id"]
     now = datetime.now(timezone.utc)
 
-    # Le meme token non expire marche : c'est bien l'expiration qui est refusee
     valid = _bearer({"sub": user_id, "exp": now + timedelta(hours=1)})
     expired = _bearer({"sub": user_id, "exp": now - timedelta(hours=1)})
     assert client.get("/api/user/me", headers=valid).status_code == 200
