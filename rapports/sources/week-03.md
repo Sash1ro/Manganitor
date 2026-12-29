@@ -34,7 +34,22 @@ La base de données est désormais opérationnelle. Cette dernière est égaleme
 - Amélioration de l'intégration de MangaDex
 - Refactoring de code
 
-## Utilisation de l'IA
+## Traçabilité de la méthode
+| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
+| --- | --- | --- | --- | --- |
+| Conception de la base de données (tables, relations, MCD) | Lilian | À la main | Aucun | Sans objet |
+| Script SQL de création de la base | Lilian | Hybride | ChatGPT (relecture) | Suggestions rejetées car jugées inutiles : version du modèle de détection, origine de la photo |
+| Choix du hachage des mots de passe | Lilian | À compléter | Gemini Pro (comparaison des méthodes) | À compléter |
+| Passage à PostgreSQL et identifiants UUID (API) | Anass | À compléter | À compléter | À compléter |
+| Contributions dans l'historique et réorganisation du serveur | Anass | À compléter | À compléter | À compléter |
+| Protection des actions sensibles par clé | Anass | À compléter | À compléter | À compléter |
+| Déploiement du serveur et de la base | Mattéo | À compléter | À compléter | À compléter |
+| Connexion de l'application à l'API | Mattéo | À compléter | À compléter | À compléter |
+| Page Historique | Mattéo | À compléter | À compléter | À compléter |
+| Cache des requêtes et amélioration de MangaDex | Mattéo | À compléter | À compléter | À compléter |
+| Refactoring du code | Mattéo | À compléter | À compléter | À compléter |
+
+## Précisions sur l'utilisation de l'IA
 ### Lilian : utilisations de l'IA
 - Comparaison des différentes méthodes de hachage de mots de passe (SHA-256, MD5…) avec Gemini Pro. Cela a permis de découvrir de nouvelles méthodes de hachage telles qu'Argon2id ou bcrypt.
 

@@ -29,7 +29,21 @@
 - Début de la création d'une base de données PostgreSQL.
 - Cette base de données est actuellement en développement en local et n'a pas encore été ajoutée à l'application ni au dépôt Git.
 
-## Utilisation de l'IA
+## Traçabilité de la méthode
+| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
+| --- | --- | --- | --- | --- |
+| Page de détails et API MangaDex | Mattéo | À compléter | À compléter | À compléter |
+| Interface adaptée à toutes les tailles d'écran | Mattéo | À compléter | À compléter | À compléter |
+| Onglet « Contribuer » | Nino | À compléter | À compléter | À compléter |
+| Synchronisation de l'index | Nino, Mattéo | À compléter | À compléter | À compléter |
+| Version web | Nino | À compléter | À compléter | À compléter |
+| Messages d'erreur en anglais | Lilian | À compléter | À compléter | À compléter |
+| Reconnaissance sur l'appareil (YOLO et DINOv2) | Nino | À compléter | Gemini Pro (architecture, compréhension de l'inférence) | À compléter |
+| Serveur FastAPI, Docker et mise à jour de l'index | Nino | À compléter | À compléter | À compléter |
+| Comptes utilisateurs et historique (API) | Anass | À compléter | À compléter | À compléter |
+| Analyse des besoins de la base de données | Lilian | À compléter | À compléter | À compléter |
+
+## Précisions sur l'utilisation de l'IA
 ### Nino
 - Utilisation de Gemini Pro pour se renseigner sur l'architecture nécessaire à la reconnaissance d'images.
 - Aide à la compréhension théorique du fonctionnement de l'inférence avec YOLO et DINOv2.

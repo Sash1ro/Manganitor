@@ -22,6 +22,8 @@ from reportlab.platypus import (
     PageTemplate,
     Paragraph,
     Spacer,
+    Table,
+    TableStyle,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -32,6 +34,8 @@ MAIN = HexColor("#3d5aff")
 INK = HexColor("#111827")
 MUTED = HexColor("#4b5563")
 RULE = HexColor("#e5e7eb")
+ZEBRA = HexColor("#f5f7ff")
+TODO = "#c2410c"
 
 PAGE_W, PAGE_H = A4
 MARGIN = 20 * mm
@@ -45,6 +49,10 @@ BULLETS = [
     ParagraphStyle("b2", parent=BODY, leftIndent=30, bulletIndent=19, textColor=MUTED),
 ]
 
+CELL = ParagraphStyle("cell", parent=BODY, fontSize=8.5, leading=11.5, spaceAfter=0)
+CELL_HEAD = ParagraphStyle("cellhead", parent=CELL, fontName="Helvetica-Bold", textColor=white)
+COLUMNS = [0.28, 0.12, 0.16, 0.21, 0.23]  # largeurs du tableau de traçabilité
+
 
 def inline(text: str) -> str:
     # Espaces insécables : évite de couper « mot » ou un deux-points en fin de ligne
@@ -54,9 +62,44 @@ def inline(text: str) -> str:
     return re.sub(r"\*(.+?)\*", r"<i>\1</i>", text)
 
 
+def table(lines: list[str]) -> Table:
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines]
+    head, body = rows[0], rows[2:]  # rows[1] est la ligne « --- »
+    for row in body:
+        if len(row) != len(head):
+            raise ValueError(f"Ligne de tableau avec {len(row)} colonnes au lieu de {len(head)} : {row}")
+
+    def cell(text: str) -> Paragraph:
+        text = re.sub(r"(À (?:compléter|confirmer))", rf'<font color="{TODO}"><b>\1</b></font>', inline(text))
+        return Paragraph(text, CELL)
+
+    width = PAGE_W - 2 * MARGIN
+    shares = COLUMNS if len(head) == len(COLUMNS) else [1 / len(head)] * len(head)
+    return Table(
+        [[Paragraph(inline(text), CELL_HEAD) for text in head], *[[cell(text) for text in row] for row in body]],
+        colWidths=[width * share for share in shares],
+        repeatRows=1,
+        style=TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), MAIN),
+            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [white, ZEBRA]),
+            ("LINEBELOW", (0, 0), (-1, -1), 0.5, RULE),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("TOPPADDING", (0, 0), (-1, -1), 5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ]),
+    )
+
+
 def parse(source: str) -> tuple[str, list]:
     title, story, section = "", [], 0
-    for line in source.splitlines():
+    rows = []
+    for line in [*source.splitlines(), ""]:
+        if line.startswith("|"):
+            rows.append(line)
+            continue
+        if rows:
+            story.append(table(rows))
+            rows = []
         if not line.strip():
             continue
         if line.startswith("# "):
@@ -123,4 +166,6 @@ if __name__ == "__main__":
     names = sys.argv[1:]
     paths = [SOURCES / f"{name}.md" for name in names] if names else sorted(SOURCES.glob("*.md"))
     for source_path in paths:
-        print(build(source_path).relative_to(ROOT.parent))
+        missing = len(re.findall(r"À (?:compléter|confirmer)", source_path.read_text(encoding="utf-8")))
+        note = f"  ({missing} cases à compléter)" if missing else ""
+        print(f"{build(source_path).relative_to(ROOT.parent)}{note}")

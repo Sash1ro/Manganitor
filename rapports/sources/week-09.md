@@ -9,7 +9,16 @@
 - Refactor de la codebase et ajout d'infos manquantes
 - Ajout d'un CI/CD GitHub pour release un APK
 
-## Utilisation de l'IA
+## Traçabilité de la méthode
+| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
+| --- | --- | --- | --- | --- |
+| Encadrement des couvertures avec OpenCV | Nino | À compléter | À compléter | À compléter |
+| Suite de tests pytest | Nino | À compléter | Gemini Pro (apprentissage de pytest) | À compléter |
+| Mesure des performances du serveur | Nino | À compléter | Gemini Pro (méthodes de mesure) | À compléter |
+| Refactoring et infos manquantes | Mattéo | À compléter | Claude (aide au refactoring) | À compléter |
+| CI/CD GitHub pour l'APK | Mattéo | À compléter | Claude (apprentissage de GitHub Actions) | À compléter |
+
+## Précisions sur l'utilisation de l'IA
 ### Nino
 - Apprentissage du fonctionnement et de la structuration de la bibliothèque `pytest` avec Gemini Pro afin de concevoir une suite de tests unitaires et d'intégration complète pour le serveur.
 - Découverte et mise en œuvre avec Gemini Pro des méthodes de mesure de métriques en Python (temps d'exécution, suivi de l'occupation mémoire et tests de montée en charge).
