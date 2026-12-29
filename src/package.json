@@ -44,8 +44,11 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@types/jest": "29.5.14",
     "@types/node": "^26.6.3",
     "@types/react": "~19.2.2",
+    "jest": "~29.7.0",
+    "jest-expo": "~57.0.6",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -55,7 +58,11 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
+    "test": "jest",
     "postinstall": "node -e 'const fs=require(\"fs\"); const p=\"node_modules/onnxruntime-react-native/android/build.gradle\"; if(fs.existsSync(p)){ let s=fs.readFileSync(p,\"utf8\").replace(/\\bVersionNumber\\b/g,\"org.gradle.util.VersionNumber\"); s=s.replace(/org\\.gradle\\.util\\.org\\.gradle\\.util\\.VersionNumber/g,\"org.gradle.util.VersionNumber\"); fs.writeFileSync(p,s); }'"
+  },
+  "jest": {
+    "preset": "jest-expo"
   },
   "private": true
 }

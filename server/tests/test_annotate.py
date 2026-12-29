@@ -29,7 +29,8 @@ def test_annotate_with_explicit_yolo_box(make_jpeg_bytes):
 
 
 def test_annotate_fallback_full_frame_when_box_is_none(make_jpeg_bytes):
-    raw = make_jpeg_bytes(width=600, height=840)
+    # Image unie : aucun contour a detecter, on doit retomber sur le cadre plein
+    raw = make_jpeg_bytes(width=600, height=840, bgr_color=(210, 195, 180))
     annotated = annotate_detection(raw, None, None, None, None, "Bleach T.1", 0.84)
     img = _decode_bgr(annotated)
 
