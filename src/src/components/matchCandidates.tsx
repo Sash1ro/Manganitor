@@ -9,7 +9,6 @@ import { useThemeColors } from "@/hooks/useThemeColors";
 import { useLoadingStore } from "@/stores/useLoadingStore";
 import { fontSize, radius, spacing } from "@/theme/tokens";
 
-/** Les tomes les plus probables du dernier scan ; un appui corrige le résultat. */
 export default function MatchCandidates() {
   const colors = useThemeColors();
   const { title, volume } = useLocalSearchParams<{
