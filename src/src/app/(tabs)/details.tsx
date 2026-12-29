@@ -8,18 +8,23 @@ import VolumeBadge from "@/components/volumeBadge";
 import BackButton from "@/components/backButton";
 import EmptyState from "@/components/emptyState";
 import Badge from "@/components/badge";
+import Button from "@/components/button";
 import { globalStyles } from "@/theme/styles";
 import Card from "@/components/card";
 import AppText from "@/components/appText";
 import CoverImage from "@/components/coverImage";
 import IconButton from "@/components/iconButton";
 import { useDetectionStore } from "@/stores/useDetectionStore";
+import { useAsyncAction } from "@/hooks/useAsyncAction";
+import { exportFileName } from "@/utils/exportFileName";
+import { exportImage } from "@/utils/exportImage";
 
 type CoverSource = "official" | "detected";
 
 export default function DetailsPage() {
   const { title, volume, mangaDetails, found } = useMangaFetching();
   const { currentDetection } = useDetectionStore();
+  const run = useAsyncAction();
   const [coverSource, setCoverSource] = useState<CoverSource>("detected");
 
   useEffect(() => {
@@ -44,6 +49,14 @@ export default function DetailsPage() {
 
   const toggleCover = () =>
     setCoverSource((prev) => (prev === "official" ? "detected" : "official"));
+
+  const handleExport = () => {
+    if (!coverUri || !title || !volume) return;
+    run(() => exportImage(coverUri, exportFileName(title, volume, coverUri)), {
+      loadingText: "Preparing image...",
+      errorMessage: "Error while exporting the image, please try again.",
+    });
+  };
 
   return (
     <ScreenScrollView>
@@ -108,6 +121,14 @@ export default function DetailsPage() {
               {mangaDetails.resume || "No synopsis available."}
             </Text>
           </View>
+
+          {coverUri && (
+            <Button
+              label="Export image"
+              fun={handleExport}
+              icon="share-outline"
+            />
+          )}
         </Card>
       )}
     </ScreenScrollView>
