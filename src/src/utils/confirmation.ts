@@ -1,12 +1,10 @@
 import { Candidate, DetectionResult } from "@/types";
 
-/** En dessous de ce score, on demande à l'utilisateur de valider le résultat. */
 export const CONFIRM_SIMILARITY = 0.8;
 
 export const needsConfirmation = (similarity: number): boolean =>
   similarity < CONFIRM_SIMILARITY;
 
-/** Les autres tomes à proposer quand le premier résultat est faux. */
 export const otherCandidates = ({
   universe,
   tome,

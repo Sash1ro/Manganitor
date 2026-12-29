@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import { MessageKind } from "@/types";
 
-/** Bouton proposé en plus de la fermeture. */
 type MessageAction = { label: string; onPress: () => void };
 
 type MessageState = {

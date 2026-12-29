@@ -4,7 +4,6 @@ import { useHistoryStore } from "@/stores/useHistoryStore";
 import { DetectionResult, RESULT, TYPE } from "@/types";
 import { useAsyncAction } from "./useAsyncAction";
 
-/** Enregistre un scan dans l'historique et en fait le résultat affiché. */
 export function useSaveDetection() {
   const run = useAsyncAction();
   const setDetect = useDetectionStore((s) => s.setCurrentDetection);

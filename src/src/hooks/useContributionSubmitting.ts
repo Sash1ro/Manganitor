@@ -6,7 +6,6 @@ import { addLocalVolume } from "@/services/indexSync/indexManager";
 import { embedImage } from "@/services/mangaClassifier/classify";
 import { ImagePickerAsset } from "expo-image-picker";
 
-/** La contribution est déjà envoyée : un échec ici ne doit pas la bloquer. */
 async function learnLocally(
   title: string,
   volume: number,

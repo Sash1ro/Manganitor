@@ -119,7 +119,6 @@ async function getImagePixelsWeb(
   return { data: imgData.data, width, height };
 }
 
-/** Localise la couverture (YOLO) puis calcule son empreinte (DINOv2). */
 async function analyzeImage(image: ImagePickerAsset, minConfidence: number) {
   const [ortInstance, img] = await Promise.all([
     getOrt(),
@@ -171,7 +170,6 @@ async function analyzeImage(image: ImagePickerAsset, minConfidence: number) {
   return { normEmb, bestBox, bestBoxConf };
 }
 
-/** Empreinte d'une couverture, comparable à celles de l'index. */
 export async function embedImage(image: ImagePickerAsset): Promise<number[]> {
   return (await analyzeImage(image, DEF_CONFIDENCE)).normEmb;
 }

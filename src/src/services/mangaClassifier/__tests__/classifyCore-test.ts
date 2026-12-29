@@ -11,7 +11,6 @@ import {
 
 type YoloBox = { xc: number; yc: number; w: number; h: number; conf: number };
 
-/** Construit une sortie YOLO à une classe : [xc..., yc..., w..., h..., conf...] */
 function yoloOutput(boxes: YoloBox[]): Float32Array {
   return new Float32Array([
     ...boxes.map((b) => b.xc),
@@ -189,7 +188,6 @@ describe("decodeYoloBestBox", () => {
   });
 
   it("reconvertit les coordonnées vers l'image d'origine", () => {
-    // Image 1280x640 dans 640x640 : échelle 0.5, marge verticale de 160
     const { bestBox } = decodeYoloBestBox(
       yoloOutput([{ ...cover, h: 200 }]),
       1,
@@ -251,7 +249,6 @@ describe("resizeAndNormalize", () => {
   });
 
   it("ne lit que la zone recadrée", () => {
-    // Pixel gauche noir, pixel droit blanc
     const pixels = new Uint8Array([0, 0, 0, 255, 255, 255, 255, 255]);
     const crop = { x1: 1, y1: 0, x2: 2, y2: 1 };
     const out = resizeAndNormalize(pixels, 2, 1, 1, 1, false, crop);

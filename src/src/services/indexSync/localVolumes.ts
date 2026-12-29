@@ -3,10 +3,8 @@ import { IndexData } from "@/types";
 
 const STORAGE_KEY = "@manga_local_volumes";
 
-/** Tomes ajoutés depuis cet appareil, en attendant la mise à jour du serveur. */
 export type LocalVolume = { label: string; embedding: number[] };
 
-/** Même format que server/pipeline/update_index.py. */
 export const toLabel = (universe: string, tome: number): string =>
   `${universe.toLowerCase().trim().replaceAll(" ", "_")}_tome_${tome}`;
 
@@ -34,7 +32,6 @@ export async function saveLocalVolume(
   );
 }
 
-/** Oublie les tomes que l'index du serveur connaît maintenant. */
 export async function pruneLocalVolumes(serverIndex: IndexData): Promise<void> {
   const known = new Set(serverIndex.labels);
   const remaining = (await getLocalVolumes()).filter(

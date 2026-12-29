@@ -59,7 +59,6 @@ export async function getActiveIndex(): Promise<IndexData> {
   return withLocalVolumes(staticIndexData as IndexData, localVolumes);
 }
 
-/** Rend un tome reconnaissable sur cet appareil sans attendre le serveur. */
 export async function addLocalVolume(
   universe: string,
   tome: number,
@@ -67,6 +66,5 @@ export async function addLocalVolume(
 ): Promise<void> {
   await saveLocalVolume(universe, tome, embedding);
   memoryIndex = null;
-  // Les anciens résultats ne tiennent pas compte de ce tome
   await clearCacheByPrefix(DETECTION_CACHE_PREFIX);
 }

@@ -26,7 +26,6 @@ export default function Contribute() {
   const draftUri = useContributionStore((s) => s.draftUri);
   const setDraftUri = useContributionStore((s) => s.setDraftUri);
 
-  // Reprend la photo d'un scan non reconnu
   useEffect(() => {
     if (!draftUri) return;
     setFromUri(draftUri);

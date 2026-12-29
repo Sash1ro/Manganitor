@@ -6,7 +6,6 @@ import { useHistoryStore } from "@/stores/useHistoryStore";
 import { Candidate, RESULT, TYPE } from "@/types";
 import { useAsyncAction } from "./useAsyncAction";
 
-/** Remplace le résultat de l'IA par un autre candidat, y compris dans l'historique. */
 export function useDetectionCorrection() {
   const router = useRouter();
   const run = useAsyncAction();
@@ -19,8 +18,6 @@ export function useDetectionCorrection() {
   const correct = async ({ universe, tome, similarity }: Candidate) => {
     if (!detection?.sourceUri) return;
     const { sourceUri, historyId: oldId } = detection;
-
-    // On ajoute avant de supprimer : en cas d'erreur, le scan n'est pas perdu
     const saved = await run(
       () =>
         addToHistory(
@@ -65,7 +62,6 @@ export function useDetectionCorrection() {
     );
   };
 
-  /** Aucun candidat n'est bon : on retire le scan et on propose de l'ajouter. */
   const reject = async () => {
     if (!detection?.sourceUri) return;
     const { sourceUri, historyId } = detection;

@@ -5,7 +5,6 @@ export type CatalogSeries = {
   volumes: number[];
 };
 
-/** Regroupe les labels de l'index par série, sans doublons et triés. */
 export function buildCatalog(labels: string[]): CatalogSeries[] {
   const series = new Map<string, Set<number>>();
 

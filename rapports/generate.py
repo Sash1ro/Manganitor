@@ -1,11 +1,3 @@
-"""Génère les rapports PDF à partir des fichiers Markdown de sources/.
-
-Usage :
-    pip install reportlab
-    python rapports/generate.py             # tous les rapports
-    python rapports/generate.py week-14     # un seul
-"""
-
 import re
 import sys
 from pathlib import Path
@@ -51,11 +43,10 @@ BULLETS = [
 
 CELL = ParagraphStyle("cell", parent=BODY, fontSize=8.5, leading=11.5, spaceAfter=0)
 CELL_HEAD = ParagraphStyle("cellhead", parent=CELL, fontName="Helvetica-Bold", textColor=white)
-COLUMNS = [0.28, 0.12, 0.16, 0.21, 0.23]  # largeurs du tableau de traçabilité
+COLUMNS = [0.28, 0.12, 0.16, 0.21, 0.23]
 
 
 def inline(text: str) -> str:
-    # Espaces insécables : évite de couper « mot » ou un deux-points en fin de ligne
     text = re.sub(r"(?<=«) | (?=[»:;!?])", "\u00a0", escape(text))
     text = re.sub(r"`(.+?)`", r'<font name="Courier">\1</font>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
@@ -64,7 +55,7 @@ def inline(text: str) -> str:
 
 def table(lines: list[str]) -> Table:
     rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines]
-    head, body = rows[0], rows[2:]  # rows[1] est la ligne « --- »
+    head, body = rows[0], rows[2:]
     for row in body:
         if len(row) != len(head):
             raise ValueError(f"Ligne de tableau avec {len(row)} colonnes au lieu de {len(head)} : {row}")
@@ -152,7 +143,7 @@ def build(path: Path) -> Path:
         pagesize=A4,
         title=f"Rapport d'avancement – {title}",
         author="Groupe Manganitor",
-        invariant=1,  # même contenu = même fichier, pour garder un Git propre
+        invariant=1,
     )
     doc.addPageTemplates([
         PageTemplate("first", [frame(BANNER_H + 4 * mm)], onPage=first_page),

@@ -8,7 +8,6 @@ import pipeline.update_index as update_index
 
 @pytest.fixture
 def batch(isolated_environment: dict, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
-    """Redirige le batch vers des dossiers temporaires et remplace DINOv2 par un faux vecteur."""
     env = {**isolated_environment, "processed_dir": tmp_path / "processed"}
     monkeypatch.setattr(update_index, "PENDING_DIR", env["pending_dir"])
     monkeypatch.setattr(update_index, "PROCESSED_DIR", env["processed_dir"])
@@ -40,7 +39,6 @@ def test_batch_indexes_contribution_and_archives_files(batch: dict, make_jpeg_by
     assert update_index.run_batch_update() == 1
 
     index = _read(batch["index_file"])
-    # L'image d'origine + 3 variantes augmentees
     assert index["labels"] == ["one_piece_tome_5"] * 4
     assert index["embeddings"] == [[0.1, 0.2]] * 4
     assert _read(batch["version_file"]) == {"version": 2}
@@ -101,7 +99,6 @@ def test_batch_crash_does_not_lose_contributions(
     except RuntimeError:
         pass
 
-    # Chaque contribution doit etre soit encore en attente, soit dans l'index
     pending = len(list(batch["pending_dir"].glob("*.json")))
     indexed = len(_read(batch["index_file"])["labels"]) // 4 if batch["index_file"].exists() else 0
     assert pending + indexed == 2

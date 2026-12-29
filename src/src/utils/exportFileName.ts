@@ -1,6 +1,5 @@
 const IMAGE_TYPE_RE = /^data:image\/(\w+)|\.(jpe?g|png|webp)(?:$|\?)/i;
 
-/** "One Piece", 5 -> "one-piece-tome-5.jpg" */
 export function exportFileName(
   title: string,
   volume: string,
