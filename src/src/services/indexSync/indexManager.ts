@@ -5,6 +5,12 @@ import {
   updateLocalIndex,
   getCachedIndex,
 } from "./indexStorage";
+import {
+  getLocalVolumes,
+  pruneLocalVolumes,
+  saveLocalVolume,
+  withLocalVolumes,
+} from "./localVolumes";
 import { clearCacheByPrefix } from "@/services/cacheService";
 import { DETECTION_CACHE_PREFIX } from "@/services/mangaClassifier/classifyCore";
 import { SERVER_URL } from "@/utils/utils";
@@ -28,7 +34,8 @@ export async function syncIndexWithServer(): Promise<void> {
       );
 
       if (newIndex) {
-        memoryIndex = newIndex;
+        await pruneLocalVolumes(newIndex);
+        memoryIndex = withLocalVolumes(newIndex, await getLocalVolumes());
         await clearCacheByPrefix(DETECTION_CACHE_PREFIX);
       }
     }
@@ -42,11 +49,24 @@ export async function getActiveIndex(): Promise<IndexData> {
     return memoryIndex;
   }
 
+  const localVolumes = await getLocalVolumes();
   const cachedIndex = await getCachedIndex();
   if (cachedIndex) {
-    memoryIndex = cachedIndex;
+    memoryIndex = withLocalVolumes(cachedIndex, localVolumes);
     return memoryIndex;
   }
 
-  return staticIndexData as IndexData;
+  return withLocalVolumes(staticIndexData as IndexData, localVolumes);
+}
+
+/** Rend un tome reconnaissable sur cet appareil sans attendre le serveur. */
+export async function addLocalVolume(
+  universe: string,
+  tome: number,
+  embedding: number[],
+): Promise<void> {
+  await saveLocalVolume(universe, tome, embedding);
+  memoryIndex = null;
+  // Les anciens résultats ne tiennent pas compte de ce tome
+  await clearCacheByPrefix(DETECTION_CACHE_PREFIX);
 }

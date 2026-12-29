@@ -1,5 +1,5 @@
 import { formatToStub } from "@/utils/utils";
-import { Box, IndexData } from "@/types";
+import { Box, Candidate, IndexData } from "@/types";
 
 export type { Box, IndexData };
 
@@ -7,7 +7,8 @@ export const DETECTION_CACHE_PREFIX = "@manga_detection_cache_";
 const IMAGENET_MEAN = [0.485, 0.456, 0.406];
 const IMAGENET_STD = [0.229, 0.224, 0.225];
 export const DEF_CONFIDENCE = 0.2;
-export const DEF_SIMILARITY = 0.4;
+export const DEF_SIMILARITY = 0.5;
+export const TOP_MATCHES = 3;
 
 const TOME_SEP = "_tome_";
 const TOME_NUM_RE = /^(\d+)/;
@@ -280,4 +281,28 @@ export function findBestMatch(
     return { bestSim: -1, bestIdx: -1 };
   }
   return { bestSim, bestIdx };
+}
+
+/** Tomes les plus proches. Un tome a plusieurs vues dans l'index : on garde la meilleure. */
+export function findTopMatches(
+  normEmb: number[],
+  indexData: IndexData,
+  count: number = TOP_MATCHES,
+): Candidate[] {
+  const bestByLabel = new Map<string, number>();
+
+  indexData.embeddings.forEach((ref, i) => {
+    let dot = 0;
+    for (let j = 0; j < normEmb.length; j++) dot += normEmb[j] * ref[j];
+    const label = indexData.labels[i];
+    if (dot > (bestByLabel.get(label) ?? 0)) bestByLabel.set(label, dot);
+  });
+
+  return [...bestByLabel]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, count)
+    .map(([label, similarity]) => ({
+      ...parseLabel(label),
+      similarity: Math.min(1, Math.round(similarity * 1000) / 1000),
+    }));
 }

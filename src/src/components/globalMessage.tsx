@@ -28,13 +28,14 @@ const THEMES: Record<
 };
 
 export default function GlobalMessage() {
-  const { visible, kind, title, message, onConfirm, hide } = useMessageStore(
+  const { visible, kind, title, message, onConfirm, action, hide } = useMessageStore(
     useShallow((s) => ({
       visible: s.visible,
       kind: s.kind,
       title: s.title,
       message: s.message,
       onConfirm: s.onConfirm,
+      action: s.action,
       hide: s.hide,
     })),
   );
@@ -44,6 +45,11 @@ export default function GlobalMessage() {
   const handleConfirm = () => {
     hide();
     onConfirm?.();
+  };
+
+  const handleAction = () => {
+    hide();
+    action?.onPress();
   };
 
   return (
@@ -80,7 +86,10 @@ export default function GlobalMessage() {
                 </View>
               </View>
             ) : (
-              <Button label="I understand" fun={hide} />
+              <View style={styles.buttonColumn}>
+                {action && <Button label={action.label} fun={handleAction} />}
+                <Button label="I understand" fun={hide} alt={!!action} />
+              </View>
             )}
           </View>
         </View>
@@ -144,6 +153,10 @@ const styles = StyleSheet.create({
   },
   buttonRow: {
     flexDirection: "row",
+    gap: 12,
+    width: "100%",
+  },
+  buttonColumn: {
     gap: 12,
     width: "100%",
   },

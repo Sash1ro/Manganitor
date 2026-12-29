@@ -34,6 +34,7 @@ export default function RootLayout() {
           name="camera"
           options={{ title: "Camera", headerShown: false }}
         />
+        <Stack.Screen name="confirm" options={{ title: "Check the result" }} />
       </Stack>
       <GlobalLoader />
       <GlobalMessage />

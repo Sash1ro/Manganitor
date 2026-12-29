@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ImagePickerAsset } from "expo-image-picker";
 import { pickImage } from "@/utils/pickImage";
 import { takePhoto } from "@/utils/takePhoto";
@@ -18,11 +18,17 @@ export function useImageSelection() {
     if (picked) setAsset(picked);
   };
 
+  const setFromUri = useCallback(
+    (uri: string) => setAsset({ uri, width: 0, height: 0 }),
+    [],
+  );
+
   return {
     asset,
     hasImage: asset !== null,
     pickFromLibrary: () => select("library"),
     takePicture: () => select("camera"),
+    setFromUri,
     clear: () => setAsset(null),
   };
 }

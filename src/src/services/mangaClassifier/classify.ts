@@ -17,6 +17,7 @@ import {
   decodeYoloBestBox,
   l2Normalize,
   findBestMatch,
+  findTopMatches,
   generateDetectionCacheKey,
   DEF_CONFIDENCE,
   DEF_SIMILARITY,
@@ -104,31 +105,14 @@ async function getImagePixels(
   };
 }
 
-export async function classifyManga(
-  image: ImagePickerAsset,
-  minConfidence: number = DEF_CONFIDENCE,
-  minSimilarity: number = DEF_SIMILARITY,
-): Promise<DetectionResult | null> {
-  const indexVersion = await getLocalVersion();
-  const cacheKey = generateDetectionCacheKey(
-    image,
-    minConfidence,
-    minSimilarity,
-    indexVersion,
-  );
-
-  const cached = await getCache<DetectionResult | null>(cacheKey);
-  if (cached.found) {
-    return cached.data;
-  }
-
-  const [{ img, normalizedUri }, activeIndex] = await Promise.all([
+/** Localise la couverture (YOLO) puis calcule son empreinte (DINOv2). */
+async function analyzeImage(image: ImagePickerAsset, minConfidence: number) {
+  const [{ img, normalizedUri }] = await Promise.all([
     (async () => {
       const normalizedUri = await normalizeImage(image);
       const img = await getImagePixels(normalizedUri);
       return { img, normalizedUri };
     })(),
-    getActiveIndex(),
     initModels(),
   ]);
 
@@ -173,6 +157,35 @@ export async function classifyManga(
   const dinoResult = dinoOutputs[Object.keys(dinoOutputs)[0]];
   const normEmb = l2Normalize(dinoResult.data as Float32Array);
 
+  return { normEmb, bestBox, bestBoxConf, normalizedUri };
+}
+
+/** Empreinte d'une couverture, comparable à celles de l'index. */
+export async function embedImage(image: ImagePickerAsset): Promise<number[]> {
+  return (await analyzeImage(image, DEF_CONFIDENCE)).normEmb;
+}
+
+export async function classifyManga(
+  image: ImagePickerAsset,
+  minConfidence: number = DEF_CONFIDENCE,
+  minSimilarity: number = DEF_SIMILARITY,
+): Promise<DetectionResult | null> {
+  const indexVersion = await getLocalVersion();
+  const cacheKey = generateDetectionCacheKey(
+    image,
+    minConfidence,
+    minSimilarity,
+    indexVersion,
+  );
+
+  const cached = await getCache<DetectionResult | null>(cacheKey);
+  if (cached.found) {
+    return cached.data;
+  }
+
+  const [{ normEmb, bestBox, bestBoxConf, normalizedUri }, activeIndex] =
+    await Promise.all([analyzeImage(image, minConfidence), getActiveIndex()]);
+
   const { bestSim, bestIdx } = findBestMatch(normEmb, activeIndex);
 
   let result: DetectionResult | null = null;
@@ -189,6 +202,7 @@ export async function classifyManga(
       confidence: Math.round(bestBoxConf * 1000) / 1000,
       imageUri: normalizedUri,
       box: bestBox ?? null,
+      candidates: findTopMatches(normEmb, activeIndex),
     };
   }
 

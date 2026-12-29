@@ -14,6 +14,7 @@ import Card from "@/components/card";
 import AppText from "@/components/appText";
 import CoverImage from "@/components/coverImage";
 import IconButton from "@/components/iconButton";
+import MatchCandidates from "@/components/matchCandidates";
 import { useDetectionStore } from "@/stores/useDetectionStore";
 import { useAsyncAction } from "@/hooks/useAsyncAction";
 import { exportFileName } from "@/utils/exportFileName";
@@ -131,6 +132,8 @@ export default function DetailsPage() {
           )}
         </Card>
       )}
+
+      <MatchCandidates />
     </ScreenScrollView>
   );
 }
