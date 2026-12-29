@@ -1,5 +1,4 @@
 import { Platform, StyleSheet, View } from "react-native";
-import { useRouter } from "expo-router";
 import ImageViewer from "@/components/imageViewer";
 import Button from "@/components/button";
 import ButtonGroup from "@/components/buttonGroup";
@@ -14,7 +13,6 @@ export default function Index() {
   const { asset, hasImage, pickFromLibrary, takePicture, clear } =
     useImageSelection();
   const detect = useMangaDetection();
-  const router = useRouter();
 
   return (
     <ScreenScrollView>
@@ -35,16 +33,6 @@ export default function Index() {
           <Button label="Take Photo" alt fun={takePicture} icon="aperture" />
         )}
       </ButtonGroup>
-
-      {!hasImage && (
-        <Button
-          label="Browse the catalog"
-          fun={() => router.push("/catalog")}
-          icon="library-outline"
-          small
-          alt
-        />
-      )}
 
       <View style={styles.flexSpacer} />
     </ScreenScrollView>

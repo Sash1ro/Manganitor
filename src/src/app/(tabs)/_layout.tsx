@@ -1,4 +1,4 @@
-import { Tabs } from "expo-router";
+import { Tabs, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ColorValue, StyleSheet, View } from "react-native";
 import { useThemeColors } from "@/hooks/useThemeColors";
@@ -41,6 +41,7 @@ const TABS = [
 
 export default function TabLayout() {
   const colors = useThemeColors();
+  const router = useRouter();
   const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
 
   const logout = async () => {
@@ -58,7 +59,7 @@ export default function TabLayout() {
   return (
     <Tabs
       backBehavior="history"
-      screenOptions={{
+      screenOptions={({ route }) => ({
         tabBarActiveTintColor: colors.main,
         tabBarInactiveTintColor: colors.placeHolder,
         tabBarStyle: {
@@ -73,7 +74,15 @@ export default function TabLayout() {
         },
         headerTintColor: colors.onBg,
         headerRight: () => (
-          <View style={styles.logout}>
+          <View style={styles.headerActions}>
+            {route.name === "index" && (
+              <Button
+                label="Catalog"
+                fun={() => router.push("/catalog")}
+                small
+                icon="library-outline"
+              />
+            )}
             <Button
               label="Logout"
               fun={logout}
@@ -83,7 +92,7 @@ export default function TabLayout() {
             />
           </View>
         ),
-      }}
+      })}
     >
       {TABS.map(({ name, title, icon }) => (
         <Tabs.Screen
@@ -101,5 +110,5 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  logout: { marginRight: 15 },
+  headerActions: { flexDirection: "row", gap: 8, marginRight: 15 },
 });
