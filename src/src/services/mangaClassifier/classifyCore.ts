@@ -283,7 +283,6 @@ export function findBestMatch(
   return { bestSim, bestIdx };
 }
 
-/** Tomes les plus proches. Un tome a plusieurs vues dans l'index : on garde la meilleure. */
 export function findTopMatches(
   normEmb: number[],
   indexData: IndexData,
