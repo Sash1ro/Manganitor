@@ -1,7 +1,7 @@
 import { Candidate, DetectionResult } from "@/types";
 
 /** En dessous de ce score, on demande à l'utilisateur de valider le résultat. */
-export const CONFIRM_SIMILARITY = 0.75;
+export const CONFIRM_SIMILARITY = 0.8;
 
 export const needsConfirmation = (similarity: number): boolean =>
   similarity < CONFIRM_SIMILARITY;

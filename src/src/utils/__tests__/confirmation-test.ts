@@ -15,9 +15,10 @@ const detection: DetectionResult = {
 };
 
 describe("needsConfirmation", () => {
-  it("asks below 75% only", () => {
+  it("asks below 80% only", () => {
     expect(needsConfirmation(0.748)).toBe(true);
-    expect(needsConfirmation(0.75)).toBe(false);
+    expect(needsConfirmation(0.799)).toBe(true);
+    expect(needsConfirmation(0.8)).toBe(false);
     expect(needsConfirmation(0.93)).toBe(false);
   });
 });
