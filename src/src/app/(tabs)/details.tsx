@@ -13,6 +13,7 @@ import Card from "@/components/card";
 import AppText from "@/components/appText";
 import CoverImage from "@/components/coverImage";
 import IconButton from "@/components/iconButton";
+import MatchCandidates from "@/components/matchCandidates";
 import { useDetectionStore } from "@/stores/useDetectionStore";
 
 type CoverSource = "official" | "detected";
@@ -110,6 +111,8 @@ export default function DetailsPage() {
           </View>
         </Card>
       )}
+
+      <MatchCandidates />
     </ScreenScrollView>
   );
 }

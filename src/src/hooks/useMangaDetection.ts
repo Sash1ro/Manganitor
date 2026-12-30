@@ -36,7 +36,8 @@ export function useMangaDetection() {
       return;
     }
 
-    let imageUri = result.imageUri ?? asset.uri;
+    const sourceUri = result.imageUri ?? asset.uri;
+    let imageUri = sourceUri;
 
     const historyResult = await run(
       () =>
@@ -66,6 +67,8 @@ export function useMangaDetection() {
     setDetect({
       ...result,
       imageUri,
+      sourceUri,
+      historyId: historyResult?.data?.id,
     });
 
     router.push({

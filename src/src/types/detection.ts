@@ -10,6 +10,12 @@ export interface IndexData {
   labels: string[];
 }
 
+export type Candidate = {
+  universe: string;
+  tome: string;
+  similarity: number;
+};
+
 export type DetectionResult = {
   label: string;
   universe: string;
@@ -18,4 +24,7 @@ export type DetectionResult = {
   confidence: number;
   box?: Box | null;
   imageUri?: string;
+  candidates?: Candidate[];
+  sourceUri?: string;
+  historyId?: string;
 };
