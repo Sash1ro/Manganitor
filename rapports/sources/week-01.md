@@ -18,10 +18,10 @@
 ## Traçabilité de la méthode
 | Fonctionnalité | Membre | Méthode |
 | --- | --- | --- |
-| Architecture et interface de l'application | Mattéo | Hybride (outil : À compléter) |
-| Photo (galerie et appareil photo) | Mattéo | Hybride (outil : À compléter) |
-| Page de connexion et validation des champs | Mattéo | Hybride (outil : À compléter) |
-| Thème clair/sombre | Mattéo | Hybride (outil : À compléter) |
+| Architecture et interface de l'application | Mattéo | Hybride, Claude |
+| Photo (galerie et appareil photo) | Mattéo | Hybride, Claude |
+| Page de connexion et validation des champs | Mattéo | Hybride, Claude |
+| Thème clair/sombre | Mattéo | Hybride, Claude |
 | Pipeline d'entraînement YOLO11 et jeu de données | À compléter | À compléter |
 | Modèle de données Manga | Anass | À la main |
 

@@ -9,8 +9,8 @@
 | Fonctionnalité | Membre | Méthode |
 | --- | --- | --- |
 | Optimisation des calculs et des images pour l'IA locale | Mattéo | Hybride, Claude (utilisation modeste) |
-| Aide à la prise de photo sur mobile | Mattéo | Hybride (outil : À compléter) |
-| Résolution de bugs | Mattéo | Hybride, IA utilisée légèrement pour trouver l'origine d'un bug (outil : À compléter) |
+| Aide à la prise de photo sur mobile | Mattéo | Hybride, Claude |
+| Résolution de bugs | Mattéo | Hybride, Claude (utilisé légèrement pour trouver l'origine d'un bug) |
 
 ### Corrigé ou rejeté
 - **Mattéo** : À compléter
