@@ -32,10 +32,10 @@
 ## Traçabilité de la méthode
 | Fonctionnalité | Membre | Méthode |
 | --- | --- | --- |
-| Page de détails et API MangaDex | Mattéo | À compléter |
-| Interface adaptée à toutes les tailles d'écran | Mattéo | À compléter |
+| Page de détails et API MangaDex | Mattéo | Hybride (outil : À compléter) |
+| Interface adaptée à toutes les tailles d'écran | Mattéo | Hybride (outil : À compléter) |
 | Onglet « Contribuer » | Nino | À compléter |
-| Synchronisation de l'index | Nino, Mattéo | À compléter |
+| Synchronisation de l'index | Nino, Mattéo | Mattéo : Hybride (outil : À compléter), Nino : À compléter |
 | Version web | Nino | À compléter |
 | Messages d'erreur en anglais | Lilian | À compléter |
 | Reconnaissance sur l'appareil (YOLO et DINOv2) | Nino | À compléter (mode), Gemini Pro (architecture, compréhension de l'inférence) |

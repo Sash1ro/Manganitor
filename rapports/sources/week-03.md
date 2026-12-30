@@ -43,11 +43,11 @@ La base de données est désormais opérationnelle. Cette dernière est égaleme
 | Passage à PostgreSQL et identifiants UUID (API) | Anass | À compléter |
 | Contributions dans l'historique et réorganisation du serveur | Anass | À compléter |
 | Protection des actions sensibles par clé | Anass | À compléter |
-| Déploiement du serveur et de la base | Mattéo | À compléter |
-| Connexion de l'application à l'API | Mattéo | À compléter |
-| Page Historique | Mattéo | À compléter |
-| Cache des requêtes et amélioration de MangaDex | Mattéo | À compléter |
-| Refactoring du code | Mattéo | À compléter |
+| Déploiement du serveur et de la base | Mattéo | Hybride (outil : À compléter) |
+| Connexion de l'application à l'API | Mattéo | Hybride (outil : À compléter) |
+| Page Historique | Mattéo | Hybride (outil : À compléter) |
+| Cache des requêtes et amélioration de MangaDex | Mattéo | Hybride (outil : À compléter) |
+| Refactoring du code | Mattéo | Hybride (outil : À compléter) |
 
 ### Corrigé ou rejeté
 - **Lilian** :
