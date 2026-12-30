@@ -30,6 +30,6 @@
 ### Corrigé ou rejeté
 - **Anass** :
   - Catalogue : le bouton était mal placé sur l'accueil, il a été déplacé en haut de la page.
-  - Confirmation : l'application affichait Fairy Tail pour un manga qu'elle ne connaît pas. On a ajouté une limite à 75 %, puis on l'a montée à 80 %.
+  - Confirmation : l'application affichait Fairy Tail pour un manga qu'elle ne connaît pas. J'ai ajouté une limite à 75 %, puis je l'ai montée à 80 %.
   - Ajout d'un manga : après l'ajout, l'application proposait encore Fairy Tail. Le tome est maintenant reconnu directement.
   - Rapports : refactor de la mise en page.
