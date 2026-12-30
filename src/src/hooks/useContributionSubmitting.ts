@@ -2,7 +2,23 @@ import { useState } from "react";
 import { useAsyncAction } from "./useAsyncAction";
 import { useMessageStore } from "@/stores/useMessageStore";
 import { uploadToContribute } from "@/services/contributionService";
+import { addLocalVolume } from "@/services/indexSync/indexManager";
+import { embedImage } from "@/services/mangaClassifier/classify";
 import { ImagePickerAsset } from "expo-image-picker";
+
+async function learnLocally(
+  title: string,
+  volume: number,
+  asset: ImagePickerAsset,
+): Promise<boolean> {
+  try {
+    await addLocalVolume(title, volume, await embedImage(asset));
+    return true;
+  } catch (error) {
+    console.warn(error);
+    return false;
+  }
+}
 
 export function useContributionSubmitting() {
   const [title, setTitle] = useState("");
@@ -36,7 +52,13 @@ export function useContributionSubmitting() {
     await run(
       async () => {
         await uploadToContribute(trimmedTitle, volumeNumber, asset.uri);
-        showMessage("Your contribution has been submitted.", "Success");
+        const learned = await learnLocally(trimmedTitle, volumeNumber, asset);
+        showMessage(
+          learned
+            ? "You can already scan this volume on this device. Everyone else can after tonight's update."
+            : "This volume will be recognized after tonight's update.",
+          "Thank you!",
+        );
         setTitle("");
         setVolume("");
         clearImage();

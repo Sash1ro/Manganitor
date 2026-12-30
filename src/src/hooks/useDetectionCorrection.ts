@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
 import { addToHistory, removeHistory } from "@/services/historyService";
+import { useContributionStore } from "@/stores/useContributionStore";
 import { useDetectionStore } from "@/stores/useDetectionStore";
 import { useHistoryStore } from "@/stores/useHistoryStore";
 import { Candidate, RESULT, TYPE } from "@/types";
@@ -12,6 +13,7 @@ export function useDetectionCorrection() {
   const setDetect = useDetectionStore((s) => s.setCurrentDetection);
   const prependHistory = useHistoryStore((s) => s.prependHistory);
   const removeHistoryItem = useHistoryStore((s) => s.removeHistoryItem);
+  const setDraftUri = useContributionStore((s) => s.setDraftUri);
 
   const correct = async ({ universe, tome, similarity }: Candidate) => {
     if (!detection?.sourceUri) return;
@@ -61,5 +63,29 @@ export function useDetectionCorrection() {
     );
   };
 
-  return { detection, correct };
+  const reject = async () => {
+    if (!detection?.sourceUri) return;
+    const { sourceUri, historyId } = detection;
+
+    if (historyId) {
+      const removed = await run(
+        async () => {
+          await removeHistory(historyId);
+          return true;
+        },
+        {
+          loadingText: "Removing result...",
+          errorMessage: "Error while removing the result, please try again.",
+        },
+      );
+      if (!removed) return;
+      removeHistoryItem(historyId);
+    }
+
+    setDetect(null);
+    setDraftUri(sourceUri);
+    router.push("/contribute");
+  };
+
+  return { detection, correct, reject };
 }
