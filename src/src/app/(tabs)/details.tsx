@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { Text, View, StyleSheet } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import ScreenScrollView from "@/components/screenscrollView";
@@ -23,6 +23,8 @@ import { exportImage } from "@/utils/exportImage";
 type CoverSource = "official" | "detected";
 
 export default function DetailsPage() {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const { title, volume, mangaDetails, found } = useMangaFetching();
   const { currentDetection } = useDetectionStore();
   const run = useAsyncAction();
@@ -114,7 +116,7 @@ export default function DetailsPage() {
             />
           </View>
 
-          <View style={globalStyles.divider} />
+          <View style={[globalStyles.divider, { backgroundColor: colors.border }]} />
 
           <View style={styles.resumeBlock}>
             <AppText label="Synopsis" />
@@ -138,57 +140,59 @@ export default function DetailsPage() {
   );
 }
 
-const styles = StyleSheet.create({
-  coverWrapper: {
-    width: "100%",
-    alignItems: "center",
-  },
-  coverBox: {
-    width: 180,
-    height: 260,
-  },
-  switchBtn: {
-    position: "absolute",
-    top: 8,
-    right: 8,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: colors.border,
-  },
-  headingBlock: {
-    alignItems: "center",
-    gap: 6,
-    marginTop: 8,
-  },
-  title: {
-    color: colors.onBg,
-    fontSize: 20,
-    fontWeight: "700",
-    textAlign: "center",
-  },
-  authorRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  author: {
-    color: colors.altText,
-    fontSize: 14,
-  },
-  badgeRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    gap: 8,
-  },
-  resumeBlock: {
-    width: "100%",
-    gap: 8,
-  },
-  resumeText: {
-    color: colors.altText,
-    fontSize: 14,
-    lineHeight: 21,
-  },
-});
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
+    coverWrapper: {
+      width: "100%",
+      alignItems: "center",
+    },
+    coverBox: {
+      width: 180,
+      height: 260,
+    },
+    switchBtn: {
+      position: "absolute",
+      top: 8,
+      right: 8,
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      backgroundColor: colors.border,
+    },
+    headingBlock: {
+      alignItems: "center",
+      gap: 6,
+      marginTop: 8,
+    },
+    title: {
+      color: colors.onBg,
+      fontSize: 20,
+      fontWeight: "700",
+      textAlign: "center",
+    },
+    authorRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+    },
+    author: {
+      color: colors.altText,
+      fontSize: 14,
+    },
+    badgeRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      justifyContent: "center",
+      gap: 8,
+    },
+    resumeBlock: {
+      width: "100%",
+      gap: 8,
+    },
+    resumeText: {
+      color: colors.altText,
+      fontSize: 14,
+      lineHeight: 21,
+    },
+  });
+}

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { globalStyles } from "@/theme/styles";
 import ScreenScrollView from "@/components/screenscrollView";
 import VolumeBadge from "@/components/volumeBadge";
@@ -45,6 +45,8 @@ function parseFriend(raw: unknown): FriendProfile | null {
 }
 
 export default function AltDetailPage() {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const { friend: rawFriend } = useLocalSearchParams<{ friend?: string | string[] }>();
   const [photoSource, setPhotoSource] = useState<PhotoSource>("primary");
 
@@ -129,7 +131,7 @@ export default function AltDetailPage() {
             )}
           </View>
 
-          <View style={globalStyles.divider} />
+          <View style={[globalStyles.divider, { backgroundColor: colors.border }]} />
 
           <View style={styles.resumeBlock}>
             <AppText label="Lore" />
@@ -143,57 +145,59 @@ export default function AltDetailPage() {
   );
 }
 
-const styles = StyleSheet.create({
-  coverWrapper: {
-    width: "100%",
-    alignItems: "center",
-  },
-  coverBox: {
-    width: 180,
-    height: 260,
-  },
-  switchBtn: {
-    position: "absolute",
-    top: 8,
-    right: 8,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: colors.border,
-  },
-  headingBlock: {
-    alignItems: "center",
-    gap: 6,
-    marginTop: 8,
-  },
-  title: {
-    color: colors.onBg,
-    fontSize: 20,
-    fontWeight: "700",
-    textAlign: "center",
-  },
-  authorRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  author: {
-    color: colors.altText,
-    fontSize: 14,
-  },
-  badgeRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    gap: 8,
-  },
-  resumeBlock: {
-    width: "100%",
-    gap: 8,
-  },
-  resumeText: {
-    color: colors.altText,
-    fontSize: 14,
-    lineHeight: 21,
-  },
-});
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
+    coverWrapper: {
+      width: "100%",
+      alignItems: "center",
+    },
+    coverBox: {
+      width: 180,
+      height: 260,
+    },
+    switchBtn: {
+      position: "absolute",
+      top: 8,
+      right: 8,
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      backgroundColor: colors.border,
+    },
+    headingBlock: {
+      alignItems: "center",
+      gap: 6,
+      marginTop: 8,
+    },
+    title: {
+      color: colors.onBg,
+      fontSize: 20,
+      fontWeight: "700",
+      textAlign: "center",
+    },
+    authorRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+    },
+    author: {
+      color: colors.altText,
+      fontSize: 14,
+    },
+    badgeRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      justifyContent: "center",
+      gap: 8,
+    },
+    resumeBlock: {
+      width: "100%",
+      gap: 8,
+    },
+    resumeText: {
+      color: colors.altText,
+      fontSize: 14,
+      lineHeight: 21,
+    },
+  });
+}
