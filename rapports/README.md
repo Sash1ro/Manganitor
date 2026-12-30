@@ -23,7 +23,7 @@ Les PDF sont générés à partir des fichiers Markdown de `sources/`, pour gard
 
    Ces informations sont demandées par le sujet, avec **une ligne par fonctionnalité livrée** :
    - **Méthode** : `À la main`, `IA` (majoritairement générée ou assistée) ou `Hybride`, suivi des outils IA utilisés.
-   - **Corrigé ou rejeté** : une ou deux phrases par personne et par semaine.
+   - **Corrigé ou rejeté** : une ou deux phrases par personne concernée. Ne pas mettre la partie s'il n'y a rien à dire.
 
    Chacun remplit ses propres réponses. Les `À compléter` ressortent en orange dans le PDF et leur nombre s'affiche à la génération.
 

@@ -13,9 +13,6 @@
 | Page « Settings » et choix du thème | Lilian | À confirmer (plutôt à la main), IA pour des questions sur React Native (outil : À compléter) |
 | Nouvelles icônes de l'application | Lilian | À compléter |
 
-### Corrigé ou rejeté
-- **Lilian** : À compléter
-
 ## Précisions sur l'utilisation de l'IA
 ### Lilian
 - L'IA n'a été utilisée pour cette partie que pour poser des questions quant à l'utilisation de React Native, dans le but de relier le changement de thème de l'application à l'interface graphique dans la page de Paramètres.

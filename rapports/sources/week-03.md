@@ -52,9 +52,6 @@ La base de données est désormais opérationnelle. Cette dernière est égaleme
 ### Corrigé ou rejeté
 - **Lilian** :
   - Script SQL : suggestions de ChatGPT rejetées car jugées inutiles (version du modèle de détection, origine de la photo)
-  - Choix du hachage des mots de passe : À compléter
-- **Anass** : À compléter
-- **Mattéo** : À compléter
 
 ## Précisions sur l'utilisation de l'IA
 ### Lilian : utilisations de l'IA

@@ -12,9 +12,6 @@
 | Aide à la prise de photo sur mobile | Mattéo | Hybride, Claude |
 | Résolution de bugs | Mattéo | Hybride, Claude (utilisé légèrement pour trouver l'origine d'un bug) |
 
-### Corrigé ou rejeté
-- **Mattéo** : À compléter
-
 ## Précisions sur l'utilisation de l'IA
 ### Mattéo
 - Utilisation modeste de Claude pour l'optimisation des calculs et des opérations pour l'IA locale

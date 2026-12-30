@@ -20,10 +20,6 @@
 | Zoom sur les images | Mattéo | Hybride, Claude |
 | Résolution de bugs | Mattéo | Hybride, Claude |
 
-### Corrigé ou rejeté
-- **Nino** : À compléter
-- **Mattéo** : À compléter
-
 ## Précisions sur l'utilisation de l'IA
 ### Nino
 - Recours à un assistant IA (gémini hygrogen) pour trouver l'origine du décalage d'affichage côté frontend entre les dimensions du modèle ONNX et le décodage des coordonnées TypeScript.
