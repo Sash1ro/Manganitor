@@ -12,13 +12,17 @@
 - Résolution de bugs
 
 ## Traçabilité de la méthode
-| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
-| --- | --- | --- | --- | --- |
-| Réentraînement de YOLO en classe unique | Nino | À compléter | À compléter | À compléter |
-| Intégration du nouveau modèle dans l'application | Nino | À compléter | Gemini (origine du décalage d'affichage) | À compléter |
-| Optimisation des boxes et de la taille d'image | Mattéo | À compléter | Gemini (problèmes d'optimisation) | À compléter |
-| Zoom sur les images | Mattéo | À compléter | À compléter | À compléter |
-| Résolution de bugs | Mattéo | À compléter | À compléter | À compléter |
+| Fonctionnalité | Membre | Méthode |
+| --- | --- | --- |
+| Réentraînement de YOLO en classe unique | Nino | À compléter |
+| Intégration du nouveau modèle dans l'application | Nino | À compléter (mode), Gemini (origine du décalage d'affichage) |
+| Optimisation des boxes et de la taille d'image | Mattéo | À compléter (mode), Gemini (problèmes d'optimisation) |
+| Zoom sur les images | Mattéo | À compléter |
+| Résolution de bugs | Mattéo | À compléter |
+
+### Corrigé ou rejeté
+- **Nino** : À compléter
+- **Mattéo** : À compléter
 
 ## Précisions sur l'utilisation de l'IA
 ### Nino

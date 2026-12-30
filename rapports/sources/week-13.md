@@ -8,10 +8,13 @@
 - Utilisation de Canva pour réaliser des nouvelles icônes pour l'application dans différents formats (PNG et SVG) et résolutions (1024x1024 et 48x48).
 
 ## Traçabilité de la méthode
-| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
-| --- | --- | --- | --- | --- |
-| Page « Settings » et choix du thème | Lilian | À confirmer (plutôt à la main) | À compléter (questions sur React Native) | À compléter |
-| Nouvelles icônes de l'application | Lilian | À compléter | À compléter | À compléter |
+| Fonctionnalité | Membre | Méthode |
+| --- | --- | --- |
+| Page « Settings » et choix du thème | Lilian | À confirmer (plutôt à la main), IA pour des questions sur React Native (outil : À compléter) |
+| Nouvelles icônes de l'application | Lilian | À compléter |
+
+### Corrigé ou rejeté
+- **Lilian** : À compléter
 
 ## Précisions sur l'utilisation de l'IA
 ### Lilian
