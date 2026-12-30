@@ -8,9 +8,9 @@
 ## Traçabilité de la méthode
 | Fonctionnalité | Membre | Méthode |
 | --- | --- | --- |
-| Barre de recherche dans l'historique | Mattéo | Hybride (outil : À compléter) |
-| Récupération des informations MangaDex | Mattéo | Hybride (outil : À compléter) |
-| Refactoring global et types | Mattéo | Hybride (outil : À compléter) |
+| Barre de recherche dans l'historique | Mattéo | Hybride, Claude |
+| Récupération des informations MangaDex | Mattéo | Hybride, Claude |
+| Refactoring global et types | Mattéo | Hybride, Claude |
 
 ### Corrigé ou rejeté
 - **Mattéo** : À compléter
