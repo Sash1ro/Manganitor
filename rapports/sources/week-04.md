@@ -6,8 +6,11 @@
 - Fin du refactoring global et mise à jour des types.
 
 ## Traçabilité de la méthode
-| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
-| --- | --- | --- | --- | --- |
-| Barre de recherche dans l'historique | Mattéo | À compléter | À compléter | À compléter |
-| Récupération des informations MangaDex | Mattéo | À compléter | À compléter | À compléter |
-| Refactoring global et types | Mattéo | À compléter | À compléter | À compléter |
+| Fonctionnalité | Membre | Méthode |
+| --- | --- | --- |
+| Barre de recherche dans l'historique | Mattéo | À compléter |
+| Récupération des informations MangaDex | Mattéo | À compléter |
+| Refactoring global et types | Mattéo | À compléter |
+
+### Corrigé ou rejeté
+- **Mattéo** : À compléter

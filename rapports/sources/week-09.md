@@ -10,13 +10,17 @@
 - Ajout d'un CI/CD GitHub pour release un APK
 
 ## Traçabilité de la méthode
-| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
-| --- | --- | --- | --- | --- |
-| Encadrement des couvertures avec OpenCV | Nino | À compléter | À compléter | À compléter |
-| Suite de tests pytest | Nino | À compléter | Gemini Pro (apprentissage de pytest) | À compléter |
-| Mesure des performances du serveur | Nino | À compléter | Gemini Pro (méthodes de mesure) | À compléter |
-| Refactoring et infos manquantes | Mattéo | À compléter | Claude (aide au refactoring) | À compléter |
-| CI/CD GitHub pour l'APK | Mattéo | À compléter | Claude (apprentissage de GitHub Actions) | À compléter |
+| Fonctionnalité | Membre | Méthode |
+| --- | --- | --- |
+| Encadrement des couvertures avec OpenCV | Nino | À compléter |
+| Suite de tests pytest | Nino | À compléter (mode), Gemini Pro (apprentissage de pytest) |
+| Mesure des performances du serveur | Nino | À compléter (mode), Gemini Pro (méthodes de mesure) |
+| Refactoring et infos manquantes | Mattéo | À compléter (mode), Claude (aide au refactoring) |
+| CI/CD GitHub pour l'APK | Mattéo | À compléter (mode), Claude (apprentissage de GitHub Actions) |
+
+### Corrigé ou rejeté
+- **Nino** : À compléter
+- **Mattéo** : À compléter
 
 ## Précisions sur l'utilisation de l'IA
 ### Nino

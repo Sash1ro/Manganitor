@@ -43,14 +43,15 @@ BULLETS = [
 
 CELL = ParagraphStyle("cell", parent=BODY, fontSize=8.5, leading=11.5, spaceAfter=0)
 CELL_HEAD = ParagraphStyle("cellhead", parent=CELL, fontName="Helvetica-Bold", textColor=white)
-COLUMNS = [0.28, 0.12, 0.16, 0.21, 0.23]
+COLUMNS = [0.42, 0.16, 0.42]
 
 
 def inline(text: str) -> str:
     text = re.sub(r"(?<=«) | (?=[»:;!?])", "\u00a0", escape(text))
     text = re.sub(r"`(.+?)`", r'<font name="Courier">\1</font>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
-    return re.sub(r"\*(.+?)\*", r"<i>\1</i>", text)
+    text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", text)
+    return re.sub(r"(À (?:compléter|confirmer))", rf'<font color="{TODO}"><b>\1</b></font>', text)
 
 
 def table(lines: list[str]) -> Table:
@@ -60,14 +61,10 @@ def table(lines: list[str]) -> Table:
         if len(row) != len(head):
             raise ValueError(f"Ligne de tableau avec {len(row)} colonnes au lieu de {len(head)} : {row}")
 
-    def cell(text: str) -> Paragraph:
-        text = re.sub(r"(À (?:compléter|confirmer))", rf'<font color="{TODO}"><b>\1</b></font>', inline(text))
-        return Paragraph(text, CELL)
-
     width = PAGE_W - 2 * MARGIN
     shares = COLUMNS if len(head) == len(COLUMNS) else [1 / len(head)] * len(head)
     return Table(
-        [[Paragraph(inline(text), CELL_HEAD) for text in head], *[[cell(text) for text in row] for row in body]],
+        [[Paragraph(inline(text), CELL_HEAD) for text in head], *[[Paragraph(inline(text), CELL) for text in row] for row in body]],
         colWidths=[width * share for share in shares],
         repeatRows=1,
         style=TableStyle([
@@ -158,5 +155,5 @@ if __name__ == "__main__":
     paths = [SOURCES / f"{name}.md" for name in names] if names else sorted(SOURCES.glob("*.md"))
     for source_path in paths:
         missing = len(re.findall(r"À (?:compléter|confirmer)", source_path.read_text(encoding="utf-8")))
-        note = f"  ({missing} cases à compléter)" if missing else ""
+        note = f"  ({missing} réponses à compléter)" if missing else ""
         print(f"{build(source_path).relative_to(ROOT.parent)}{note}")

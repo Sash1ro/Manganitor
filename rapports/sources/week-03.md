@@ -35,19 +35,26 @@ La base de données est désormais opérationnelle. Cette dernière est égaleme
 - Refactoring de code
 
 ## Traçabilité de la méthode
-| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
-| --- | --- | --- | --- | --- |
-| Conception de la base de données (tables, relations, MCD) | Lilian | À la main | Aucun | Sans objet |
-| Script SQL de création de la base | Lilian | Hybride | ChatGPT (relecture) | Suggestions rejetées car jugées inutiles : version du modèle de détection, origine de la photo |
-| Choix du hachage des mots de passe | Lilian | À compléter | Gemini Pro (comparaison des méthodes) | À compléter |
-| Passage à PostgreSQL et identifiants UUID (API) | Anass | À compléter | À compléter | À compléter |
-| Contributions dans l'historique et réorganisation du serveur | Anass | À compléter | À compléter | À compléter |
-| Protection des actions sensibles par clé | Anass | À compléter | À compléter | À compléter |
-| Déploiement du serveur et de la base | Mattéo | À compléter | À compléter | À compléter |
-| Connexion de l'application à l'API | Mattéo | À compléter | À compléter | À compléter |
-| Page Historique | Mattéo | À compléter | À compléter | À compléter |
-| Cache des requêtes et amélioration de MangaDex | Mattéo | À compléter | À compléter | À compléter |
-| Refactoring du code | Mattéo | À compléter | À compléter | À compléter |
+| Fonctionnalité | Membre | Méthode |
+| --- | --- | --- |
+| Conception de la base de données (tables, relations, MCD) | Lilian | À la main |
+| Script SQL de création de la base | Lilian | Hybride, ChatGPT (relecture) |
+| Choix du hachage des mots de passe | Lilian | À compléter (mode), Gemini Pro (comparaison des méthodes) |
+| Passage à PostgreSQL et identifiants UUID (API) | Anass | À compléter |
+| Contributions dans l'historique et réorganisation du serveur | Anass | À compléter |
+| Protection des actions sensibles par clé | Anass | À compléter |
+| Déploiement du serveur et de la base | Mattéo | À compléter |
+| Connexion de l'application à l'API | Mattéo | À compléter |
+| Page Historique | Mattéo | À compléter |
+| Cache des requêtes et amélioration de MangaDex | Mattéo | À compléter |
+| Refactoring du code | Mattéo | À compléter |
+
+### Corrigé ou rejeté
+- **Lilian** :
+  - Script SQL : suggestions de ChatGPT rejetées car jugées inutiles (version du modèle de détection, origine de la photo)
+  - Choix du hachage des mots de passe : À compléter
+- **Anass** : À compléter
+- **Mattéo** : À compléter
 
 ## Précisions sur l'utilisation de l'IA
 ### Lilian : utilisations de l'IA
