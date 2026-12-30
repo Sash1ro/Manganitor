@@ -15,8 +15,8 @@
 | Encadrement des couvertures avec OpenCV | Nino | À compléter |
 | Suite de tests pytest | Nino | À compléter (mode), Gemini Pro (apprentissage de pytest) |
 | Mesure des performances du serveur | Nino | À compléter (mode), Gemini Pro (méthodes de mesure) |
-| Refactoring et infos manquantes | Mattéo | À compléter (mode), Claude (aide au refactoring) |
-| CI/CD GitHub pour l'APK | Mattéo | À compléter (mode), Claude (apprentissage de GitHub Actions) |
+| Refactoring et infos manquantes | Mattéo | Hybride, Claude (aide au refactoring) |
+| CI/CD GitHub pour l'APK | Mattéo | Hybride, Claude (apprentissage de GitHub Actions) |
 
 ### Corrigé ou rejeté
 - **Nino** : À compléter

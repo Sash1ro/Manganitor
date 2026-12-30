@@ -16,9 +16,9 @@
 | --- | --- | --- |
 | Réentraînement de YOLO en classe unique | Nino | À compléter |
 | Intégration du nouveau modèle dans l'application | Nino | À compléter (mode), Gemini (origine du décalage d'affichage) |
-| Optimisation des boxes et de la taille d'image | Mattéo | À compléter (mode), Gemini (problèmes d'optimisation) |
-| Zoom sur les images | Mattéo | À compléter |
-| Résolution de bugs | Mattéo | À compléter |
+| Optimisation des boxes et de la taille d'image | Mattéo | Hybride, Gemini (problèmes d'optimisation) |
+| Zoom sur les images | Mattéo | Hybride (outil : À compléter) |
+| Résolution de bugs | Mattéo | Hybride (outil : À compléter) |
 
 ### Corrigé ou rejeté
 - **Nino** : À compléter
