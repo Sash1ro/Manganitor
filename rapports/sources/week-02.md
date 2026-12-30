@@ -34,13 +34,13 @@
 | --- | --- | --- |
 | Page de détails et API MangaDex | Mattéo | Hybride (outil : À compléter) |
 | Interface adaptée à toutes les tailles d'écran | Mattéo | Hybride (outil : À compléter) |
-| Onglet « Contribuer » | Nino | Hybride (outil : À compléter) |
-| Synchronisation de l'index | Nino, Mattéo | Hybride (outil : À compléter) |
-| Version web | Nino | Hybride (outil : À compléter) |
+| Onglet « Contribuer » | Nino | Hybride, Gemini Pro |
+| Synchronisation de l'index | Nino, Mattéo | Hybride, Gemini Pro (Nino), outil de Mattéo : À compléter |
+| Version web | Nino | Hybride, Gemini Pro |
 | Messages d'erreur en anglais | Lilian | À compléter |
 | Reconnaissance sur l'appareil (YOLO et DINOv2) | Nino | Hybride, Gemini Pro (architecture, compréhension de l'inférence) |
-| Serveur FastAPI, Docker et mise à jour de l'index | Nino | Hybride (outil : À compléter) |
-| Comptes utilisateurs et historique (API) | Anass | Hybride (outil : À compléter) |
+| Serveur FastAPI, Docker et mise à jour de l'index | Nino | Hybride, Gemini Pro |
+| Comptes utilisateurs et historique (API) | Anass | Hybride, Claude |
 | Analyse des besoins de la base de données | Lilian | À compléter |
 
 ### Corrigé ou rejeté

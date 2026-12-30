@@ -12,7 +12,7 @@
 ## Traçabilité de la méthode
 | Fonctionnalité | Membre | Méthode |
 | --- | --- | --- |
-| Encadrement des couvertures avec OpenCV | Nino | Hybride (outil : À compléter) |
+| Encadrement des couvertures avec OpenCV | Nino | Hybride, Gemini Pro |
 | Suite de tests pytest | Nino | Hybride, Gemini Pro (apprentissage de pytest) |
 | Mesure des performances du serveur | Nino | Hybride, Gemini Pro (méthodes de mesure) |
 | Refactoring et infos manquantes | Mattéo | Hybride, Claude (aide au refactoring) |
