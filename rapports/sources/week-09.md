@@ -18,10 +18,6 @@
 | Refactoring et infos manquantes | Mattéo | Hybride, Claude (aide au refactoring) |
 | CI/CD GitHub pour l'APK | Mattéo | Hybride, Claude (apprentissage de GitHub Actions) |
 
-### Corrigé ou rejeté
-- **Nino** : À compléter
-- **Mattéo** : À compléter
-
 ## Précisions sur l'utilisation de l'IA
 ### Nino
 - Apprentissage du fonctionnement et de la structuration de la bibliothèque `pytest` avec Gemini Pro afin de concevoir une suite de tests unitaires et d'intégration complète pour le serveur.

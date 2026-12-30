@@ -11,6 +11,3 @@
 | Barre de recherche dans l'historique | Mattéo | Hybride, Claude |
 | Récupération des informations MangaDex | Mattéo | Hybride, Claude |
 | Refactoring global et types | Mattéo | Hybride, Claude |
-
-### Corrigé ou rejeté
-- **Mattéo** : À compléter
