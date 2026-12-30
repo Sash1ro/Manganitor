@@ -18,7 +18,6 @@ export function useDetectionCorrection() {
   const correct = async ({ universe, tome, similarity }: Candidate) => {
     if (!detection?.sourceUri) return;
     const { sourceUri, historyId: oldId } = detection;
-
     const saved = await run(
       () =>
         addToHistory(
