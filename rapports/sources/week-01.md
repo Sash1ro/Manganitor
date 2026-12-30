@@ -16,11 +16,16 @@
 - Définition du modèle de données Manga : univers, numéro de tome, classe YOLO.
 
 ## Traçabilité de la méthode
-| Fonctionnalité | Membre | Mode | Outils IA | Corrigé ou rejeté |
-| --- | --- | --- | --- | --- |
-| Architecture et interface de l'application | Mattéo | À compléter | À compléter | À compléter |
-| Photo (galerie et appareil photo) | Mattéo | À compléter | À compléter | À compléter |
-| Page de connexion et validation des champs | Mattéo | À compléter | À compléter | À compléter |
-| Thème clair/sombre | Mattéo | À compléter | À compléter | À compléter |
-| Pipeline d'entraînement YOLO11 et jeu de données | À compléter | À compléter | À compléter | À compléter |
-| Modèle de données Manga | Anass | À compléter | À compléter | À compléter |
+| Fonctionnalité | Membre | Méthode |
+| --- | --- | --- |
+| Architecture et interface de l'application | Mattéo | À compléter |
+| Photo (galerie et appareil photo) | Mattéo | À compléter |
+| Page de connexion et validation des champs | Mattéo | À compléter |
+| Thème clair/sombre | Mattéo | À compléter |
+| Pipeline d'entraînement YOLO11 et jeu de données | À compléter | À compléter |
+| Modèle de données Manga | Anass | À compléter |
+
+### Corrigé ou rejeté
+- **Mattéo** : À compléter
+- **Auteur du pipeline YOLO11** : À compléter
+- **Anass** : À compléter
