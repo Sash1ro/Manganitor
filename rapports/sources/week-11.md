@@ -14,7 +14,7 @@
 ## Traçabilité de la méthode
 | Fonctionnalité | Membre | Méthode |
 | --- | --- | --- |
-| Réentraînement de YOLO en classe unique | Nino | Hybride (outil : À compléter) |
+| Réentraînement de YOLO en classe unique | Nino | Hybride, Gemini Pro |
 | Intégration du nouveau modèle dans l'application | Nino | Hybride, Gemini (origine du décalage d'affichage) |
 | Optimisation des boxes et de la taille d'image | Mattéo | Hybride, Gemini (problèmes d'optimisation) |
 | Zoom sur les images | Mattéo | Hybride (outil : À compléter) |
