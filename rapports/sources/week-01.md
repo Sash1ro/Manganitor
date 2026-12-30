@@ -24,8 +24,3 @@
 | Thème clair/sombre | Mattéo | Hybride, Claude |
 | Pipeline d'entraînement YOLO11 et jeu de données | À compléter | À compléter |
 | Modèle de données Manga | Anass | À la main |
-
-### Corrigé ou rejeté
-- **Mattéo** : À compléter
-- **Auteur du pipeline YOLO11** : À compléter
-- **Anass** : Sans objet (fait à la main)

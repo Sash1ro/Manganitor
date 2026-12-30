@@ -43,12 +43,6 @@
 | Comptes utilisateurs et historique (API) | Anass | Hybride, Claude |
 | Analyse des besoins de la base de données | Lilian | À compléter |
 
-### Corrigé ou rejeté
-- **Mattéo** : À compléter
-- **Nino** : À compléter
-- **Lilian** : À compléter
-- **Anass** : À compléter
-
 ## Précisions sur l'utilisation de l'IA
 ### Nino
 - Utilisation de Gemini Pro pour se renseigner sur l'architecture nécessaire à la reconnaissance d'images.
