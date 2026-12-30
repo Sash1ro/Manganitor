@@ -22,10 +22,10 @@
 | Statistiques | Anass | Hybride, Claude Code |
 | Export de l'image d'un tome | Anass | Hybride, Claude Code |
 | 3 meilleurs résultats | Anass | Hybride, Claude Code |
-| Confirmation sous 80 % | Anass | IA, Claude Code |
+| Confirmation sous 80 % | Anass | Hybride, Claude Code |
 | Ajout d'un manga inconnu | Anass | Hybride, Claude Code |
 | Tests serveur et application | Anass | Hybride, Claude Code |
-| Mise en page des rapports | Anass | IA, Claude Code |
+| Mise en page des rapports | Anass | Hybride, Claude Code |
 
 ### Corrigé ou rejeté
 - **Anass** :
