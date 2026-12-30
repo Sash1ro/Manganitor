@@ -41,8 +41,8 @@ La base de données est désormais opérationnelle. Cette dernière est égaleme
 | Script SQL de création de la base | Lilian | Hybride, ChatGPT (relecture) |
 | Choix du hachage des mots de passe | Lilian | À compléter (mode), Gemini Pro (comparaison des méthodes) |
 | Passage à PostgreSQL et identifiants UUID (API) | Anass | À la main |
-| Contributions dans l'historique et réorganisation du serveur | Anass | Hybride (outil : À compléter) |
-| Protection des actions sensibles par clé | Anass | Hybride (outil : À compléter) |
+| Contributions dans l'historique et réorganisation du serveur | Anass | Hybride, Claude |
+| Protection des actions sensibles par clé | Anass | Hybride, Claude |
 | Déploiement du serveur et de la base | Mattéo | Hybride (outil : À compléter) |
 | Connexion de l'application à l'API | Mattéo | Hybride (outil : À compléter) |
 | Page Historique | Mattéo | Hybride (outil : À compléter) |
