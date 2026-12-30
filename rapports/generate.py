@@ -3,46 +3,39 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from reportlab.lib.colors import HexColor, white
+from reportlab.lib.colors import black, grey
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import (
     BaseDocTemplate,
     Frame,
-    NextPageTemplate,
     PageTemplate,
     Paragraph,
-    Spacer,
     Table,
     TableStyle,
 )
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = ROOT / "sources"
-MEMBERS = "Anass Oukara  ·  Nino Kircher  ·  Lilian Schou  ·  Mattéo Plancher"
+MEMBERS = "Anass Oukara, Nino Kircher, Lilian Schou, Mattéo Plancher"
 
-MAIN = HexColor("#3d5aff")
-INK = HexColor("#111827")
-MUTED = HexColor("#4b5563")
-RULE = HexColor("#e5e7eb")
-ZEBRA = HexColor("#f5f7ff")
 TODO = "#c2410c"
 
 PAGE_W, PAGE_H = A4
 MARGIN = 20 * mm
-BANNER_H = 42 * mm
 
-BODY = ParagraphStyle("body", fontName="Helvetica", fontSize=10.5, leading=15.5, textColor=INK, spaceAfter=4)
-H2 = ParagraphStyle("h2", parent=BODY, fontName="Helvetica-Bold", fontSize=14, leading=18, textColor=MAIN, spaceBefore=14, spaceAfter=6, keepWithNext=1)
-H3 = ParagraphStyle("h3", parent=BODY, fontName="Helvetica-Bold", fontSize=11, spaceBefore=6, keepWithNext=1)
+BODY = ParagraphStyle("body", fontName="Helvetica", fontSize=11, leading=15, spaceAfter=3)
+H1 = ParagraphStyle("h1", parent=BODY, fontName="Helvetica-Bold", fontSize=16, leading=20)
+H2 = ParagraphStyle("h2", parent=BODY, fontName="Helvetica-Bold", fontSize=13, leading=17, spaceBefore=12, spaceAfter=4, keepWithNext=1)
+H3 = ParagraphStyle("h3", parent=BODY, fontName="Helvetica-Bold", spaceBefore=6, keepWithNext=1)
 BULLETS = [
     ParagraphStyle("b1", parent=BODY, leftIndent=14, bulletIndent=3),
-    ParagraphStyle("b2", parent=BODY, leftIndent=30, bulletIndent=19, textColor=MUTED),
+    ParagraphStyle("b2", parent=BODY, leftIndent=30, bulletIndent=19),
 ]
 
-CELL = ParagraphStyle("cell", parent=BODY, fontSize=8.5, leading=11.5, spaceAfter=0)
-CELL_HEAD = ParagraphStyle("cellhead", parent=CELL, fontName="Helvetica-Bold", textColor=white)
+CELL = ParagraphStyle("cell", parent=BODY, fontSize=9.5, leading=12, spaceAfter=0)
+CELL_HEAD = ParagraphStyle("cellhead", parent=CELL, fontName="Helvetica-Bold")
 COLUMNS = [0.42, 0.16, 0.42]
 
 
@@ -68,18 +61,16 @@ def table(lines: list[str]) -> Table:
         colWidths=[width * share for share in shares],
         repeatRows=1,
         style=TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), MAIN),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [white, ZEBRA]),
-            ("LINEBELOW", (0, 0), (-1, -1), 0.5, RULE),
+            ("GRID", (0, 0), (-1, -1), 0.5, grey),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("TOPPADDING", (0, 0), (-1, -1), 5),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+            ("TOPPADDING", (0, 0), (-1, -1), 3),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
         ]),
     )
 
 
 def parse(source: str) -> tuple[str, list]:
-    title, story, section = "", [], 0
+    title, story = "", []
     rows = []
     for line in [*source.splitlines(), ""]:
         if line.startswith("|"):
@@ -93,13 +84,12 @@ def parse(source: str) -> tuple[str, list]:
         if line.startswith("# "):
             title = line[2:].strip()
         elif line.startswith("## "):
-            section += 1
-            story.append(Paragraph(f"{section}. {inline(line[3:])}", H2))
+            story.append(Paragraph(inline(line[3:]), H2))
         elif line.startswith("### "):
             story.append(Paragraph(inline(line[4:]), H3))
         elif match := re.match(r"( *)- (.+)", line):
             level = 1 if match[1] else 0
-            story.append(Paragraph(inline(match[2]), BULLETS[level], bulletText="–" if level else "•"))
+            story.append(Paragraph(inline(match[2]), BULLETS[level], bulletText="-" if level else "•"))
         else:
             story.append(Paragraph(inline(line.strip()), BODY))
     if not title:
@@ -111,42 +101,23 @@ def build(path: Path) -> Path:
     title, story = parse(path.read_text(encoding="utf-8"))
     output = ROOT / f"report-{path.stem}.pdf"
 
+    heading = f"Rapport d'avancement - {title}"
+
     def footer(canvas, doc):
-        canvas.setStrokeColor(RULE)
-        canvas.line(MARGIN, 15 * mm, PAGE_W - MARGIN, 15 * mm)
-        canvas.setFont("Helvetica", 8.5)
-        canvas.setFillColor(MUTED)
-        canvas.drawString(MARGIN, 10 * mm, f"Manganitor  ·  SAÉ 5.01  ·  {title}")
-        canvas.drawRightString(PAGE_W - MARGIN, 10 * mm, f"Page {doc.page}")
+        canvas.setFont("Helvetica", 9)
+        canvas.setFillColor(black)
+        canvas.drawCentredString(PAGE_W / 2, 10 * mm, str(doc.page))
 
-    def first_page(canvas, doc):
-        canvas.setFillColor(MAIN)
-        canvas.rect(0, PAGE_H - BANNER_H, PAGE_W, BANNER_H, stroke=0, fill=1)
-        canvas.setFillColor(white)
-        canvas.setFont("Helvetica", 10)
-        canvas.drawString(MARGIN, PAGE_H - 13 * mm, "MANGANITOR  ·  SAÉ 5.01")
-        canvas.setFont("Helvetica-Bold", 21)
-        canvas.drawString(MARGIN, PAGE_H - 24 * mm, f"Rapport d'avancement – {title}")
-        canvas.setFont("Helvetica", 10)
-        canvas.drawString(MARGIN, PAGE_H - 34 * mm, MEMBERS)
-        footer(canvas, doc)
-
-    def frame(top: float) -> Frame:
-        bottom = 20 * mm
-        return Frame(MARGIN, bottom, PAGE_W - 2 * MARGIN, PAGE_H - top - bottom, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-
+    frame = Frame(MARGIN, MARGIN, PAGE_W - 2 * MARGIN, PAGE_H - 2 * MARGIN, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     doc = BaseDocTemplate(
         str(output),
         pagesize=A4,
-        title=f"Rapport d'avancement – {title}",
+        title=heading,
         author="Groupe Manganitor",
         invariant=1,
     )
-    doc.addPageTemplates([
-        PageTemplate("first", [frame(BANNER_H + 4 * mm)], onPage=first_page),
-        PageTemplate("later", [frame(MARGIN)], onPage=footer),
-    ])
-    doc.build([NextPageTemplate("later"), Spacer(1, 1), *story])
+    doc.addPageTemplates(PageTemplate("page", [frame], onPage=footer))
+    doc.build([Paragraph(heading, H1), Paragraph(f"Manganitor, SAÉ 5.01<br/>{MEMBERS}", BODY), *story])
     return output
 
 
