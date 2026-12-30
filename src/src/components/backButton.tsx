@@ -1,9 +1,10 @@
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Stack, useRouter } from "expo-router";
 import { Pressable, StyleSheet } from "react-native";
 
 export default function BackButton() {
+  const colors = useThemeColors();
   const router = useRouter();
 
   return (

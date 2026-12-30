@@ -6,7 +6,7 @@ import Button from "@/components/button";
 import EmptyState from "@/components/emptyState";
 import ScanFrame from "@/components/scanFrame";
 import { useScanCamera } from "@/hooks/useScanCamera";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { layout, radius, spacing } from "@/theme/tokens";
 
 type Props = {
@@ -17,6 +17,7 @@ const SHUTTER_SIZE = 76;
 const SHUTTER_RING = 4;
 
 export default function ScanCamera({ onCapture }: Props) {
+  const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const {
     camRef,
@@ -30,7 +31,7 @@ export default function ScanCamera({ onCapture }: Props) {
 
   if (!isGranted) {
     return (
-      <View style={styles.permission}>
+      <View style={[styles.permission, { backgroundColor: colors.bg2 }]}>
         <EmptyState
           icon="camera-outline"
           text="Camera access is needed to scan a manga."
@@ -56,11 +57,11 @@ export default function ScanCamera({ onCapture }: Props) {
         accessibilityLabel="Take photo"
         style={({ pressed }) => [
           styles.shutter,
-          { bottom: insets.bottom + spacing.xxl * 2 },
+          { bottom: insets.bottom + spacing.xxl * 2, borderColor: colors.onMain },
           pressed && styles.pressed,
         ]}
       >
-        <View style={styles.shutterCore} />
+        <View style={[styles.shutterCore, { backgroundColor: colors.onMain }]} />
       </Pressable>
     </View>
   );
@@ -73,7 +74,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: spacing.xl,
     paddingHorizontal: spacing.xxl,
-    backgroundColor: colors.bg2,
   },
   permissionText: {
     flex: 0,
@@ -90,12 +90,10 @@ const styles = StyleSheet.create({
     padding: SHUTTER_RING,
     borderRadius: radius.pill,
     borderWidth: SHUTTER_RING,
-    borderColor: colors.onMain,
   },
   shutterCore: {
     flex: 1,
     borderRadius: radius.pill,
-    backgroundColor: colors.onMain,
   },
   pressed: {
     opacity: 0.8,

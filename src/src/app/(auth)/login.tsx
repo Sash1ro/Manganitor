@@ -4,11 +4,12 @@ import Button from "@/components/button";
 import ButtonGroup from "@/components/buttonGroup";
 import FormField from "@/components/formField";
 import ScreenScrollView from "@/components/screenscrollView";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { spacing } from "@/theme/tokens";
 import { useAuthForm } from "@/hooks/useAuthForm";
 
 export default function LoginScreen() {
+  const colors = useThemeColors();
   const {
     isSignup,
     email,
@@ -29,12 +30,12 @@ export default function LoginScreen() {
       backgroundColor={colors.bg2}
       contentContainerStyle={styles.content}
     >
-      <Text style={styles.title}>
+      <Text style={[styles.title, { color: colors.altText }]}>
         Welcome {isSignup ? "" : "Back "}to Manganitor
       </Text>
 
       <View style={styles.form}>
-        {error !== "" && <Text style={styles.errorText}>{error}</Text>}
+        {error !== "" && <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>}
 
         <FormField
           label="Email"
@@ -99,7 +100,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: "700",
-    color: colors.altText,
     textAlign: "center",
   },
   form: {
@@ -108,7 +108,6 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
   },
   errorText: {
-    color: colors.error,
     fontWeight: "500",
   },
   buttons: {

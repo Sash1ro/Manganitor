@@ -1,33 +1,36 @@
 import { View, StyleSheet, Text, Modal } from "react-native";
 import { useShallow } from "zustand/react/shallow";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { useMessageStore } from "@/stores/useMessageStore";
 import { MessageKind } from "@/types";
 import Button from "./button";
 
-const THEMES: Record<
+function getThemes(colors: ReturnType<typeof useThemeColors>): Record<
   MessageKind,
   { color: string; bg: string; icon: keyof typeof Ionicons.glyphMap }
-> = {
-  error: {
-    color: colors.error,
-    bg: "rgba(255, 59, 48, 0.1)",
-    icon: "alert-outline",
-  },
-  success: {
-    color: "rgb(61, 213, 135)",
-    bg: "rgba(48, 255, 148, 0.1)",
-    icon: "checkmark-outline",
-  },
-  confirm: {
-    color: colors.main,
-    bg: "rgba(150, 150, 150, 0.1)",
-    icon: "help-outline",
-  },
-};
+> {
+  return {
+    error: {
+      color: colors.error,
+      bg: "rgba(255, 59, 48, 0.1)",
+      icon: "alert-outline",
+    },
+    success: {
+      color: colors.success,
+      bg: "rgba(48, 255, 148, 0.1)",
+      icon: "checkmark-outline",
+    },
+    confirm: {
+      color: colors.main,
+      bg: "rgba(150, 150, 150, 0.1)",
+      icon: "help-outline",
+    },
+  };
+}
 
 export default function GlobalMessage() {
+  const colors = useThemeColors();
   const { visible, kind, title, message, onConfirm, action, hide } = useMessageStore(
     useShallow((s) => ({
       visible: s.visible,
@@ -40,7 +43,7 @@ export default function GlobalMessage() {
     })),
   );
 
-  const theme = THEMES[kind];
+  const theme = getThemes(colors)[kind];
 
   const handleConfirm = () => {
     hide();
@@ -62,7 +65,7 @@ export default function GlobalMessage() {
     >
       <View style={styles.overlay}>
         <View
-          style={styles.box}
+          style={[styles.box, { backgroundColor: colors.bg2 }]}
           accessibilityRole="alert"
           accessibilityViewIsModal
         >
@@ -72,7 +75,7 @@ export default function GlobalMessage() {
 
           <View style={styles.textContainer}>
             <Text style={[styles.title, { color: theme.color }]}>{title}</Text>
-            {message ? <Text style={styles.message}>{message}</Text> : null}
+            {message ? <Text style={[styles.message, { color: colors.onBg }]}>{message}</Text> : null}
           </View>
 
           <View style={styles.buttonWrapper}>
@@ -106,7 +109,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   box: {
-    backgroundColor: colors.bg2,
     paddingTop: 32,
     paddingBottom: 24,
     paddingHorizontal: 24,
@@ -141,7 +143,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   message: {
-    color: colors.onBg,
     fontSize: 15,
     fontWeight: "400",
     textAlign: "center",

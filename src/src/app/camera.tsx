@@ -6,12 +6,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import IconButton from "@/components/iconButton";
 import ScanCamera from "@/components/scanCamera";
 import { resolveCapture } from "@/services/cameraBridge";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { radius, spacing } from "@/theme/tokens";
 
 const CLOSE_SIZE = 40;
 
 export default function CameraScreen() {
+  const colors = useThemeColors();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const done = useRef(false);
@@ -36,7 +37,7 @@ export default function CameraScreen() {
         size={22}
         color={colors.onMain}
         fun={() => router.canGoBack() ? router.back() : router.push("/")}
-        style={[styles.close, { top: insets.top + spacing.md }]}
+        style={[styles.close, { top: insets.top + spacing.md, backgroundColor: colors.scrim }]}
       />
     </View>
   );
@@ -53,6 +54,5 @@ const styles = StyleSheet.create({
     width: CLOSE_SIZE,
     height: CLOSE_SIZE,
     borderRadius: radius.pill,
-    backgroundColor: colors.scrim,
   },
 });

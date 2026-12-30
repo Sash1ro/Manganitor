@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 import { radius } from "@/theme/tokens";
 import { Rect } from "@/utils/cropToFrame";
 
@@ -11,6 +11,8 @@ const CORNER_SIZE = 32;
 const CORNER_THICKNESS = 5;
 
 export default function ScanFrame({ frame }: Props) {
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const { x, y, width, height } = frame;
 
   return (
@@ -32,46 +34,48 @@ export default function ScanFrame({ frame }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  dim: {
-    position: "absolute",
-    backgroundColor: colors.scrim,
-  },
-  frame: {
-    position: "absolute",
-  },
-  corner: {
-    position: "absolute",
-    width: CORNER_SIZE,
-    height: CORNER_SIZE,
-    borderColor: colors.onMain,
-  },
-  topLeft: {
-    top: 0,
-    left: 0,
-    borderTopWidth: CORNER_THICKNESS,
-    borderLeftWidth: CORNER_THICKNESS,
-    borderTopLeftRadius: radius.md,
-  },
-  topRight: {
-    top: 0,
-    right: 0,
-    borderTopWidth: CORNER_THICKNESS,
-    borderRightWidth: CORNER_THICKNESS,
-    borderTopRightRadius: radius.md,
-  },
-  bottomLeft: {
-    bottom: 0,
-    left: 0,
-    borderBottomWidth: CORNER_THICKNESS,
-    borderLeftWidth: CORNER_THICKNESS,
-    borderBottomLeftRadius: radius.md,
-  },
-  bottomRight: {
-    bottom: 0,
-    right: 0,
-    borderBottomWidth: CORNER_THICKNESS,
-    borderRightWidth: CORNER_THICKNESS,
-    borderBottomRightRadius: radius.md,
-  },
-});
+function createStyles(colors: ReturnType<typeof useThemeColors>) {
+  return StyleSheet.create({
+    dim: {
+      position: "absolute",
+      backgroundColor: colors.scrim,
+    },
+    frame: {
+      position: "absolute",
+    },
+    corner: {
+      position: "absolute",
+      width: CORNER_SIZE,
+      height: CORNER_SIZE,
+      borderColor: colors.onMain,
+    },
+    topLeft: {
+      top: 0,
+      left: 0,
+      borderTopWidth: CORNER_THICKNESS,
+      borderLeftWidth: CORNER_THICKNESS,
+      borderTopLeftRadius: radius.md,
+    },
+    topRight: {
+      top: 0,
+      right: 0,
+      borderTopWidth: CORNER_THICKNESS,
+      borderRightWidth: CORNER_THICKNESS,
+      borderTopRightRadius: radius.md,
+    },
+    bottomLeft: {
+      bottom: 0,
+      left: 0,
+      borderBottomWidth: CORNER_THICKNESS,
+      borderLeftWidth: CORNER_THICKNESS,
+      borderBottomLeftRadius: radius.md,
+    },
+    bottomRight: {
+      bottom: 0,
+      right: 0,
+      borderBottomWidth: CORNER_THICKNESS,
+      borderRightWidth: CORNER_THICKNESS,
+      borderBottomRightRadius: radius.md,
+    },
+  });
+}

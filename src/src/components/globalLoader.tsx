@@ -1,16 +1,17 @@
 import { View, ActivityIndicator, StyleSheet, Text } from "react-native";
 import { useLoadingStore } from "@/stores/useLoadingStore";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 export default function GlobalLoader() {
+  const colors = useThemeColors();
   const { isLoading, message } = useLoadingStore();
   if (!isLoading) return null;
 
   return (
     <View style={styles.overlay}>
-      <View style={styles.box}>
+      <View style={[styles.box, { backgroundColor: colors.bg2 }]}>
         <ActivityIndicator size="large" color={colors.main} />
-        {message ? <Text style={styles.text}>{message}</Text> : null}
+        {message ? <Text style={[styles.text, { color: colors.altText }]}>{message}</Text> : null}
       </View>
     </View>
   );
@@ -26,14 +27,12 @@ const styles = StyleSheet.create({
     elevation: 9999,
   },
   box: {
-    backgroundColor: colors.bg2,
     padding: 24,
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },
   text: {
-    color: colors.altText,
     marginTop: 12,
     fontSize: 16,
     fontWeight: "600",

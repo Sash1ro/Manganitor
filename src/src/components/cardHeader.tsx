@@ -1,7 +1,7 @@
 import React, { ReactNode } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { StyleSheet, Text, View } from "react-native";
-import { colors } from "@/theme/colors";
+import { useThemeColors } from "@/hooks/useThemeColors";
 
 type Props = {
   title: string;
@@ -11,12 +11,13 @@ type Props = {
 };
 
 export default function CardHeader({ title, icon, action, children }: Props) {
+  const colors = useThemeColors();
   return (
     <View style={styles.header}>
       <View style={styles.row}>
         <View style={styles.titleGroup}>
           {icon && <Ionicons name={icon} size={20} color={colors.main} />}
-          <Text style={styles.title}>{title}</Text>
+          <Text style={[styles.title, { color: colors.onBg }]}>{title}</Text>
         </View>
         {action}
       </View>
@@ -45,6 +46,5 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: "700",
-    color: colors.onBg,
   },
 });
